@@ -1,0 +1,6 @@
+{
+  "name": "Vedic Maths Master Pro",
+  "description": "Standalone offline-ready Vedic Mathematics learning hub with 16 sutras, 16 interactive step-by-step solvers, speed drill, 3 arcade games, flashcards, A4 worksheets, HD posters, certificates, bilingual English/Hindi UI, and daily free-tier with monthly code gate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

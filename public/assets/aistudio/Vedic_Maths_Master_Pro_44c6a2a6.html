@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedic Maths Master Pro | Science Centre Learning Hub</title>
+  <style>
+    /* =====================================================================
+       VEDIC MATHS MASTER PRO — 100% STANDALONE OFFLINE STYLESHEET
+       Science Centre Learning Hub • Guided by Vishwendra Sir • Vishwa Tech Group • 6350248088
+       ===================================================================== */
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --surface-3: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --accent: #ea580c;
+      --accent-soft: #ffedd5;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1e293b;
+      --surface-3: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #25334a;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(99, 102, 241, 0.2);
+      --accent: #fb923c;
+      --accent-soft: rgba(251, 146, 60, 0.18);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.18);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.18);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.18);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Header & Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 12px 16px 8px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #ea580c, #4f46e5);
+      color: #fff; font-weight: 900; font-size: 20px;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand .sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .icon-btn {
+      padding: 8px 12px; border-radius: 12px;
+      background: var(--surface-3); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .nav-bar {
+      max-width: 1280px; margin: 0 auto;
+      padding: 6px 16px 10px;
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      padding: 8px 14px; border-radius: 12px;
+      font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+      color: var(--muted); background: transparent;
+      border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .nav-tab:hover { background: var(--surface-2); color: var(--text); }
+    .nav-tab.active {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    /* Container & Panels */
+    .container { max-width: 1280px; margin: 0 auto; padding: 20px 16px 60px; }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+
+    .hero {
+      background: linear-gradient(135deg, #312e81, #4f46e5 55%, #ea580c);
+      color: #fff; border-radius: var(--radius);
+      padding: 26px; margin-bottom: 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .hero h2 { font-size: clamp(1.35rem, 3vw, 1.95rem); font-weight: 900; margin-bottom: 6px; }
+    .hero p { opacity: 0.92; font-size: 0.94rem; max-width: 640px; }
+
+    .daily-banner {
+      background: linear-gradient(135deg, #065f46, #059669 60%, #10b981);
+      color: #fff; border-radius: var(--radius);
+      padding: 18px 22px; margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* KPIs */
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .kpi-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.75rem; font-weight: 900; line-height: 1.15; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 12px;
+      font-size: 0.86rem; font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: var(--surface-3); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 10px; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .input, .select {
+      padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-3);
+      color: var(--text); font-size: 0.92rem; font-weight: 700; outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+    /* Pills & Solvers */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pill {
+      padding: 8px 12px; border-radius: 12px;
+      font-size: 0.78rem; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); transition: all 0.18s;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .solver-panel { display: none; }
+    .solver-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    .step-box {
+      background: var(--surface-3); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-top: 12px; font-size: 0.9rem;
+    }
+    .answer-banner {
+      background: var(--success-soft); border: 1px solid var(--success);
+      color: var(--success); border-radius: 12px; padding: 14px 18px;
+      margin-top: 12px; font-weight: 800; font-size: 1.08rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    /* 12x12 Matrix */
+    .matrix-grid {
+      overflow-x: auto; margin-top: 12px;
+    }
+    .matrix-table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.82rem; font-weight: 700; }
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border); padding: 7px 6px; text-align: center;
+    }
+    .matrix-table th { background: var(--primary-soft); color: var(--primary); }
+    .matrix-table td:hover { background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+
+    /* Quick Launch & Sutras */
+    .quick-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      cursor: pointer; transition: all 0.18s;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .quick-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+    .sutra-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .sutra-card.mastered {
+      border-color: var(--success);
+      background: linear-gradient(to bottom right, var(--surface), var(--success-soft));
+    }
+    .sutra-ex {
+      font-size: 0.8rem; font-weight: 700; padding: 8px 10px;
+      background: var(--surface-3); border-radius: 10px; border: 1px dashed var(--border);
+    }
+
+    /* Arcade */
+    .memory-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      max-width: 720px; margin: 14px auto;
+    }
+    .mem-card {
+      min-height: 92px; border-radius: 14px; padding: 10px;
+      border: 2px solid var(--border); background: var(--surface-3);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer; user-select: none;
+    }
+    .mem-card.hidden-face {
+      background: linear-gradient(135deg, #312e81, #4f46e5);
+      color: #fff; border-color: transparent; font-size: 1.4rem;
+    }
+    .mem-card.matched {
+      background: var(--success-soft); border-color: var(--success);
+      color: var(--success); cursor: default;
+    }
+    .rf-option {
+      padding: 14px; border-radius: 12px; font-size: 1.15rem; font-weight: 900;
+      border: 2px solid var(--border); background: var(--surface-3);
+    }
+    .rf-option:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .rf-option.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .rf-option.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .duel-btn {
+      padding: 26px 16px; border-radius: 16px; font-size: 1.5rem; font-weight: 900;
+      border: 2px solid var(--border); background: var(--surface-3);
+      transition: all 0.16s ease;
+    }
+    .duel-btn:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+
+    /* 3D Flip Flashcards */
+    .flash-stage { perspective: 1200px; max-width: 560px; margin: 16px auto; height: 270px; }
+    .flash-card {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flash-card.flipped { transform: rotateY(180deg); }
+    .flash-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 20px; padding: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 10px;
+      border: 2px solid var(--border); box-shadow: var(--shadow-lg);
+    }
+    .flash-front { background: linear-gradient(135deg, #1e1b4b, #4338ca); color: #fff; border-color: transparent; }
+    .flash-back { background: var(--surface); color: var(--text); transform: rotateY(180deg); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table.clean-table { width: 100%; border-collapse: collapse; min-width: 540px; }
+    table.clean-table th, table.clean-table td {
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+      text-align: left; font-size: 0.85rem;
+    }
+    table.clean-table th { background: var(--surface-3); font-weight: 800; color: var(--muted); cursor: pointer; }
+
+    /* Worksheet Print Area */
+    .ws-sheet {
+      background: #fff; color: #0f172a;
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px; margin-top: 16px;
+    }
+    .ws-header {
+      border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+    .ws-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
+    .ws-item { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 700; }
+    .ws-ans-key { margin-top: 20px; padding-top: 12px; border-top: 2px dashed #64748b; }
+
+    /* Toast & Footer */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      padding: 12px 18px; border-radius: 12px;
+      background: #0f172a; color: #fff; font-size: 0.85rem; font-weight: 700;
+      box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none;
+      transform: translateY(12px); transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footer {
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 18px 16px; text-align: center; font-size: 0.8rem; color: var(--muted);
+    }
+
+    canvas.preview-canvas {
+      width: 100%; max-width: 500px; height: auto;
+      border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+    }
+
+    @media (max-width: 640px) {
+      .memory-grid { grid-template-columns: repeat(2, 1fr); }
+      .ws-grid { grid-template-columns: 1fr; }
+      .hero { padding: 20px; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .no-print, .topbar, .footer, .toast { display: none !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .tab-panel { display: none !important; }
+      #tab-study { display: block !important; }
+      #study-flashcard-box { display: none !important; }
+      .ws-sheet { border: none !important; padding: 0 !important; margin: 0 !important; }
+      .ws-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">ॐ</div>
+        <div>
+          <h1 id="app-title">Vedic Maths Master Pro</h1>
+          <div class="sub">Science Centre Learning Hub • Guided by Vishwendra Sir • Vishwa Tech Group • 6350248088</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-audio">🔊 <span>Sound</span></button>
+        <button class="icon-btn" id="btn-lang">🌐 हिंदी</button>
+        <button class="icon-btn" id="btn-theme">🌙 <span>Dark</span></button>
+      </div>
+    </div>
+    <nav class="nav-bar" id="main-nav">
+      <button class="nav-tab active" data-tab="home">🏠 Home</button>
+      <button class="nav-tab" data-tab="sutras">📜 16 Sutras</button>
+      <button class="nav-tab" data-tab="solvers">🧮 16 Solvers</button>
+      <button class="nav-tab" data-tab="quiz">⚡ Speed Drill</button>
+      <button class="nav-tab" data-tab="arcade">🎮 Arcade Games</button>
+      <button class="nav-tab" data-tab="study">🗂 Flashcards & Worksheet</button>
+      <button class="nav-tab" data-tab="posters">🎨 HD Poster</button>
+      <button class="nav-tab" data-tab="leaderboard">🏆 Leaderboard & Cert</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. HOME (DASHBOARD) ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <div>
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:8px;">ॐ 100% Standalone • Offline Ready • Keys 1–8</span>
+          <h2 id="hero-title">Master Mental Maths 5× Faster!</h2>
+          <p id="hero-sub">Learn all 16 authentic Vedic Sutras, practice with 16 live step-by-step solvers, play 60-second speed drills & 3 arcade games, print A4 worksheets, and generate HD posters & certificates.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-accent" data-go="solvers">🧮 Open 16 Solvers</button>
+          <button class="btn btn-outline" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.35);" data-go="quiz">⚡ 60s Speed Drill</button>
+        </div>
+      </div>
+
+      <!-- Daily Vedic Challenge -->
+      <div class="daily-banner">
+        <div>
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:6px;">🌟 <span data-i18n="dailyBadge">Daily Vedic Challenge</span> • +25 XP</span>
+          <h3 id="daily-prompt" style="font-size:1.25rem;font-weight:900;">65² = ?</h3>
+          <div id="daily-hint" style="font-size:0.82rem;opacity:0.9;">Ekadhikena Purvena</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <input class="input" id="daily-input" type="number" placeholder="Answer..." style="width:130px;background:#fff;color:#0f172a;border:none;" />
+          <button class="btn btn-accent" id="daily-btn">Check</button>
+          <span class="badge" style="background:rgba(0,0,0,0.25);color:#fff;padding:6px 10px;" id="daily-streak-badge">🔥 0d</span>
+        </div>
+      </div>
+
+      <!-- Live KPIs (5 Cards) -->
+      <div class="grid grid-5" style="margin-bottom:18px;">
+        <div class="kpi">
+          <span class="kpi-label" data-i18n="kpiXP">XP & Level</span>
+          <span class="kpi-value" id="kpi-xp" style="color:var(--accent);">0 XP</span>
+          <span class="kpi-sub" id="kpi-level">Level 1 • Beginner</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label" data-i18n="kpiSolved">Questions Solved</span>
+          <span class="kpi-value" id="kpi-solved" style="color:var(--primary);">0</span>
+          <span class="kpi-sub" data-i18n="kpiSolvedSub">Across all speed drills</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label" data-i18n="kpiAccuracy">Accuracy %</span>
+          <span class="kpi-value" id="kpi-accuracy" style="color:var(--success);">0%</span>
+          <span class="kpi-sub" data-i18n="kpiAccuracySub">Target: 95%+</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label" data-i18n="kpiStreak">Current Streak</span>
+          <span class="kpi-value" id="kpi-streak" style="color:var(--danger);">🔥 0</span>
+          <span class="kpi-sub" id="kpi-best-streak">Best: 0</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label" data-i18n="kpiMastered">Mastered Sutras</span>
+          <span class="kpi-value" id="kpi-mastered" style="color:var(--warning);">0/16</span>
+          <span class="kpi-sub" data-i18n="kpiMasteredSub">+20 XP per sutra</span>
+        </div>
+      </div>
+
+      <!-- Quick Launch -->
+      <div class="grid grid-3" style="margin-bottom:18px;">
+        <div class="quick-card" data-go="solvers">
+          <div style="font-size:1.5rem;">🧮</div>
+          <strong data-i18n="qlSolvers">16 Interactive Solvers</strong>
+          <span style="font-size:0.8rem;color:var(--muted);" data-i18n="qlSolversSub">Animated 3-digit SVG + Voice read-aloud.</span>
+        </div>
+        <div class="quick-card" data-go="arcade">
+          <div style="font-size:1.5rem;">🎮</div>
+          <strong data-i18n="qlArcade">3 Arcade Games</strong>
+          <span style="font-size:0.8rem;color:var(--muted);" data-i18n="qlArcadeSub">Memory Blitz, Rapid-Fire & Lightning Duel.</span>
+        </div>
+        <div class="quick-card" data-go="leaderboard">
+          <div style="font-size:1.5rem;">🏆</div>
+          <strong data-i18n="qlCert">Certificates & Ranks</strong>
+          <span style="font-size:0.8rem;color:var(--muted);" data-i18n="qlCertSub">1200×850 HD Certificate PNG & CSV.</span>
+        </div>
+      </div>
+
+      <!-- Data Management -->
+      <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <h4 style="font-weight:800;font-size:0.95rem;" data-i18n="dataTitle">Progress Backup & Data Management</h4>
+          <p style="font-size:0.8rem;color:var(--muted);" data-i18n="dataSub">Export CSV, backup/restore JSON, or reset progress safely.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-success btn-sm" id="btn-export-csv">📊 Export CSV</button>
+          <button class="btn btn-primary btn-sm" id="btn-backup-json">💾 Backup JSON</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            📂 Restore JSON
+            <input type="file" id="input-restore-json" accept=".json" style="display:none;" />
+          </label>
+          <button class="btn btn-danger btn-sm" id="btn-reset-progress">🔄 Reset Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 16 SUTRAS ==================== -->
+    <section id="tab-sutras" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <h2 style="font-size:1.3rem;font-weight:900;" data-i18n="sutrasTitle">16 Core Vedic Maths Sutras</h2>
+          <p style="font-size:0.84rem;color:var(--muted);" data-i18n="sutrasSub">Sanskrit name, meaning, category, example, filter, and mastery toggle (+20 XP each).</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <select class="select" id="sutra-filter">
+            <option value="all">All (16)</option>
+            <option value="mastered">Mastered</option>
+            <option value="pending">Pending</option>
+          </select>
+          <input class="input" id="sutra-search" type="text" placeholder="Search sutra..." style="width:200px;" />
+        </div>
+      </div>
+      <div class="grid grid-2" id="sutras-grid"></div>
+    </section>
+
+    <!-- ==================== 3. 16 SOLVERS ==================== -->
+    <section id="tab-solvers" class="tab-panel">
+      <div class="pill-row" id="solver-pills">
+        <button class="pill active" data-solver="ekadhikena">1. Ekadhikena (5²)</button>
+        <button class="pill" data-solver="nikhilam">2. Nikhilam Base ×</button>
+        <button class="pill" data-solver="urdhva2">3. Urdhva 2D SVG</button>
+        <button class="pill" data-solver="urdhva3">4. Urdhva 3D Anim</button>
+        <button class="pill" data-solver="mult11">5. × 11 / 111</button>
+        <button class="pill" data-solver="mult99">6. × 99 / 999</button>
+        <button class="pill" data-solver="duplex">7. Duplex Square</button>
+        <button class="pill" data-solver="vinculum">8. Vinculum (Bar)</button>
+        <button class="pill" data-solver="beejank">9. Beejank Checker</button>
+        <button class="pill" data-solver="complements">10. Complements</button>
+        <button class="pill" data-solver="matrix">11. 12×12 Matrix</button>
+        <button class="pill" data-solver="cuberoot">12. Cube Root</button>
+        <button class="pill" data-solver="div9">13. Div by 9 / 99</button>
+        <button class="pill" data-solver="sqrt">14. Square Root</button>
+        <button class="pill" data-solver="cube2">15. Anurupyena Cube</button>
+        <button class="pill" data-solver="calendar">16. Vedic Calendar</button>
+        <button class="btn btn-outline btn-sm" id="btn-speak-solver" style="margin-left:auto;">🔊 Speak Steps</button>
+      </div>
+
+      <!-- 1. Ekadhikena -->
+      <div class="card solver-panel active" id="solver-ekadhikena">
+        <h3>1. Ekadhikena Purvena — Squares Ending in 5</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Number ending in 5</label><input class="input" id="ek-num" type="number" value="65" style="width:140px;" /></div>
+          <button class="btn btn-primary" id="btn-ek">Calculate</button>
+        </div>
+        <div id="ek-out"></div>
+      </div>
+
+      <!-- 2. Nikhilam -->
+      <div class="card solver-panel" id="solver-nikhilam">
+        <h3>2. Nikhilam Base Multiplication (Near 10 / 100 / 1000)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Number A</label><input class="input" id="nk-a" type="number" value="96" style="width:110px;" /></div>
+          <div class="field"><label>Number B</label><input class="input" id="nk-b" type="number" value="98" style="width:110px;" /></div>
+          <div class="field"><label>Base</label>
+            <select class="select" id="nk-base"><option value="10">10</option><option value="100" selected>100</option><option value="1000">1000</option></select>
+          </div>
+          <button class="btn btn-primary" id="btn-nk">Calculate</button>
+        </div>
+        <div id="nk-out"></div>
+      </div>
+
+      <!-- 3. Urdhva 2-Digit SVG -->
+      <div class="card solver-panel" id="solver-urdhva2">
+        <h3>3. Urdhva Tiryagbhyam — 2-Digit Live SVG Crosswise Diagram</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>2-Digit A</label><input class="input" id="u2-a" type="number" value="23" min="10" max="99" style="width:110px;" /></div>
+          <div class="field"><label>2-Digit B</label><input class="input" id="u2-b" type="number" value="42" min="10" max="99" style="width:110px;" /></div>
+          <button class="btn btn-primary" id="btn-u2">Calculate & Draw</button>
+        </div>
+        <div id="u2-out"></div>
+      </div>
+
+      <!-- 4. Animated 5-Step 3-Digit Urdhva SVG -->
+      <div class="card solver-panel" id="solver-urdhva3">
+        <h3>4. Animated 5-Step 3-Digit Urdhva Tiryagbhyam Visualizer</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>3-Digit A</label><input class="input" id="u3-a" type="number" value="123" min="100" max="999" style="width:110px;" /></div>
+          <div class="field"><label>3-Digit B</label><input class="input" id="u3-b" type="number" value="321" min="100" max="999" style="width:110px;" /></div>
+          <button class="btn btn-primary btn-sm" id="btn-u3-play">▶️ Play</button>
+          <button class="btn btn-outline btn-sm" id="btn-u3-pause">⏸ Pause</button>
+          <button class="btn btn-outline btn-sm" id="btn-u3-step">⏭ Next Step</button>
+        </div>
+        <div id="u3-out"></div>
+      </div>
+
+      <!-- 5. Multiply by 11 / 111 -->
+      <div class="card solver-panel" id="solver-mult11">
+        <h3>5. Multiply by 11 / 111</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Number</label><input class="input" id="m11-num" type="number" value="47" style="width:130px;" /></div>
+          <div class="field"><label>Multiplier</label>
+            <select class="select" id="m11-mult"><option value="11">× 11</option><option value="111">× 111</option></select>
+          </div>
+          <button class="btn btn-primary" id="btn-m11">Calculate</button>
+        </div>
+        <div id="m11-out"></div>
+      </div>
+
+      <!-- 6. Multiply by 99 / 999 -->
+      <div class="card solver-panel" id="solver-mult99">
+        <h3>6. Multiply by 99 / 999 (Ekanyunena Purvena)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Number</label><input class="input" id="m99-num" type="number" value="47" style="width:130px;" /></div>
+          <div class="field"><label>Multiplier</label>
+            <select class="select" id="m99-mult"><option value="99">× 99</option><option value="999">× 999</option></select>
+          </div>
+          <button class="btn btn-primary" id="btn-m99">Calculate</button>
+        </div>
+        <div id="m99-out"></div>
+      </div>
+
+      <!-- 7. Duplex Square -->
+      <div class="card solver-panel" id="solver-duplex">
+        <h3>7. Vedic Duplex Square (Dwandwa Yoga) — 2 or 3 Digit</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Number (10–999)</label><input class="input" id="dp-num" type="number" value="234" min="10" max="999" style="width:140px;" /></div>
+          <button class="btn btn-primary" id="btn-dp">Calculate</button>
+        </div>
+        <div id="dp-out"></div>
+      </div>
+
+      <!-- 8. Vinculum (Bar Numbers) Converter -->
+      <div class="card solver-panel" id="solver-vinculum">
+        <h3>8. Vinculum (Bar Numbers) Converter</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Normal Number (e.g. 289)</label><input class="input" id="vin-num" type="number" value="289" style="width:150px;" /></div>
+          <button class="btn btn-primary" id="btn-vin-to">→ To Vinculum</button>
+        </div>
+        <div id="vin-out"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:14px;">
+          <div class="field"><label>Vinculum Input (use - for bar, e.g. 3,-1,-1)</label><input class="input" id="vin-back" type="text" value="3,-1,-1" style="width:210px;" /></div>
+          <button class="btn btn-outline" id="btn-vin-from">← To Normal</button>
+        </div>
+        <div id="vin-back-out"></div>
+      </div>
+
+      <!-- 9. Beejank Checker -->
+      <div class="card solver-panel" id="solver-beejank">
+        <h3>9. Beejank (Digital Root) Checker</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>A</label><input class="input" id="bj-a" type="number" value="47" style="width:95px;" /></div>
+          <div class="field"><label>Op</label><select class="select" id="bj-op"><option value="*">×</option><option value="+">+</option></select></div>
+          <div class="field"><label>B</label><input class="input" id="bj-b" type="number" value="38" style="width:95px;" /></div>
+          <div class="field"><label>Your Answer</label><input class="input" id="bj-ans" type="number" value="1786" style="width:120px;" /></div>
+          <button class="btn btn-primary" id="btn-bj">Verify</button>
+        </div>
+        <div id="bj-out"></div>
+      </div>
+
+      <!-- 10. Complements -->
+      <div class="card solver-panel" id="solver-complements">
+        <h3>10. Complements of 10 / 100 / 1000</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Number</label><input class="input" id="cp-num" type="number" value="364" style="width:130px;" /></div>
+          <div class="field"><label>Base</label><select class="select" id="cp-base"><option value="10">10</option><option value="100">100</option><option value="1000" selected>1000</option></select></div>
+          <button class="btn btn-primary" id="btn-cp">Find</button>
+        </div>
+        <div id="cp-out"></div>
+      </div>
+
+      <!-- 11. 12x12 Vedic Matrix -->
+      <div class="card solver-panel" id="solver-matrix">
+        <h3>11. Interactive 12×12 Vedic Multiplication Matrix</h3>
+        <p style="font-size:0.82rem;color:var(--muted);">Tap any cell to hear/see its quick breakdown.</p>
+        <div class="matrix-grid" id="matrix-out"></div>
+      </div>
+
+      <!-- 12. Instant Cube Root -->
+      <div class="card solver-panel" id="solver-cuberoot">
+        <h3>12. Instant Cube Root — Vilokanam</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Perfect Cube</label><input class="input" id="cr-num" type="number" value="175616" style="width:150px;" /></div>
+          <button class="btn btn-primary" id="btn-cr">Find ∛</button>
+        </div>
+        <div id="cr-out"></div>
+      </div>
+
+      <!-- 13. Vedic Division by 9 & 99 -->
+      <div class="card solver-panel" id="solver-div9">
+        <h3>13. Vedic Division by 9 & 99 (Nikhilam)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Dividend</label><input class="input" id="d9-num" type="number" value="231" style="width:140px;" /></div>
+          <div class="field"><label>Divisor</label><select class="select" id="d9-div"><option value="9">÷ 9</option><option value="99">÷ 99</option></select></div>
+          <button class="btn btn-primary" id="btn-d9">Divide</button>
+        </div>
+        <div id="d9-out"></div>
+      </div>
+
+      <!-- 14. Instant Square Root -->
+      <div class="card solver-panel" id="solver-sqrt">
+        <h3>14. Instant Square Root — Vilokanam & Mental Estimate</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Number</label><input class="input" id="sr-num" type="number" value="3136" style="width:150px;" /></div>
+          <button class="btn btn-primary" id="btn-sr">Find √</button>
+        </div>
+        <div id="sr-out"></div>
+      </div>
+
+      <!-- 15. Anurupyena 2-Digit Cube -->
+      <div class="card solver-panel" id="solver-cube2">
+        <h3>15. Anurupyena — 2-Digit Cube (ab)³</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>2-Digit Number</label><input class="input" id="c2-num" type="number" value="23" min="11" max="99" style="width:130px;" /></div>
+          <button class="btn btn-primary" id="btn-c2">Find Cube</button>
+        </div>
+        <div id="c2-out"></div>
+      </div>
+
+      <!-- 16. Vedic Calendar -->
+      <div class="card solver-panel" id="solver-calendar">
+        <h3>16. Vedic Calendar — Day of Week (1900–2099)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;">
+          <div class="field"><label>Day</label><input class="input" id="cal-d" type="number" value="15" min="1" max="31" style="width:85px;" /></div>
+          <div class="field"><label>Month</label>
+            <select class="select" id="cal-m">
+              <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+              <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+              <option value="6">July</option><option value="7" selected>August</option><option value="8">September</option>
+              <option value="9">October</option><option value="10">November</option><option value="11">December</option>
+            </select>
+          </div>
+          <div class="field"><label>Year</label><input class="input" id="cal-y" type="number" value="1947" min="1900" max="2099" style="width:110px;" /></div>
+          <button class="btn btn-primary" id="btn-cal">Find Day</button>
+        </div>
+        <div id="cal-out"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SPEED DRILL (60s QUIZ) ==================== -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card" id="quiz-setup">
+        <h2 style="font-size:1.3rem;font-weight:900;margin-bottom:6px;">⚡ 60-Second Speed Drill Arena</h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;">Enter your name, pick topic/difficulty, beat the 60s clock, and auto-save to the Leaderboard.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+          <div class="field"><label>Student Name</label><input class="input" id="quiz-student" type="text" placeholder="e.g. Aarav Sharma" style="width:190px;" /></div>
+          <div class="field"><label>Topic / Difficulty</label>
+            <select class="select" id="quiz-diff">
+              <option value="easy">Easy (Squares 5² & ×11)</option>
+              <option value="medium" selected>Medium (Mixed Vedic)</option>
+              <option value="hard">Hard (Nikhilam & Beejank)</option>
+            </select>
+          </div>
+          <button class="btn btn-accent" id="btn-start-quiz">🚀 Start 60s Drill</button>
+        </div>
+      </div>
+
+      <div class="card" id="quiz-active" style="display:none;max-width:640px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <span class="badge badge-danger" style="font-size:0.9rem;padding:6px 12px;">⏱️ <span id="q-timer">60</span>s</span>
+          <span class="badge badge-success" style="font-size:0.9rem;padding:6px 12px;">✅ Score: <span id="q-score">0</span></span>
+          <span class="badge badge-accent" style="font-size:0.9rem;padding:6px 12px;">🔥 Streak: <span id="q-streak">0</span></span>
+        </div>
+        <div style="text-align:center;padding:22px;background:var(--surface-3);border-radius:14px;border:1px solid var(--border);margin-bottom:14px;">
+          <div id="q-hint" style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;">Vedic Trick</div>
+          <div id="q-prompt" style="font-size:2.1rem;font-weight:900;margin-top:4px;">65² = ?</div>
+        </div>
+        <form id="quiz-form" style="display:flex;gap:10px;">
+          <input class="input" id="q-input" type="number" placeholder="Type answer..." autocomplete="off" style="flex:1;font-size:1.2rem;text-align:center;" required />
+          <button type="submit" class="btn btn-primary">Submit ↵</button>
+        </form>
+        <div style="text-align:center;margin-top:10px;">
+          <button class="btn btn-outline btn-sm" id="btn-end-quiz">End Drill Early</button>
+        </div>
+      </div>
+
+      <div class="card" id="quiz-results" style="display:none;margin-top:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1.25rem;font-weight:900;">Round Complete! 🎉</h3>
+            <p id="q-summary" style="font-size:0.85rem;color:var(--muted);"></p>
+          </div>
+          <button class="btn btn-primary" id="btn-quiz-again">🔄 Play Again</button>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead><tr><th>Question</th><th>Yours</th><th>Correct</th><th>Status</th></tr></thead>
+            <tbody id="q-review-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ARCADE GAMES (3 GAMES) ==================== -->
+    <section id="tab-arcade" class="tab-panel">
+      <div class="pill-row">
+        <button class="pill active" id="pill-mm">🧠 Sutra Match Memory Blitz</button>
+        <button class="pill" id="pill-rf">⚡ Beejank Rapid-Fire</button>
+        <button class="pill" id="pill-duel">⚔️ Vedic Lightning Compare</button>
+      </div>
+
+      <!-- Game 1: Memory Blitz -->
+      <div class="card" id="arcade-mm">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.25rem;font-weight:900;">🧠 Sutra Match Memory Blitz</h2>
+            <p style="font-size:0.82rem;color:var(--muted);">Match 8 pairs of Vedic Sutras with their meanings (+40 XP on win!).</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-danger">⏱️ <span id="mm-time">60</span>s</span>
+            <span class="badge badge-primary">Moves: <span id="mm-moves">0</span></span>
+            <span class="badge badge-success">Best: <span id="mm-best">--</span></span>
+            <button class="btn btn-accent btn-sm" id="btn-mm-start">🚀 Start</button>
+          </div>
+        </div>
+        <div class="memory-grid" id="mm-grid"></div>
+      </div>
+
+      <!-- Game 2: Beejank Rapid-Fire -->
+      <div class="card" id="arcade-rf" style="display:none;max-width:660px;margin:0 auto;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:1.25rem;font-weight:900;">⚡ Beejank Rapid-Fire (45s)</h2>
+            <p style="font-size:0.82rem;color:var(--muted);">Pick the ONLY option matching the Digital Root (Beejank).</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select class="select" id="rf-diff" style="padding:5px 8px;font-size:0.78rem;">
+              <option value="easy">Easy</option><option value="hard">Hard</option>
+            </select>
+            <span class="badge badge-danger">⏱️ <span id="rf-time">45</span>s</span>
+            <span class="badge badge-success">Score: <span id="rf-score">0</span></span>
+            <span class="badge badge-accent">High: <span id="rf-best">0</span></span>
+          </div>
+        </div>
+        <button class="btn btn-accent" id="btn-rf-start" style="margin-bottom:12px;">🚀 Start 45s Blitz</button>
+        <div id="rf-stage" style="display:none;">
+          <div style="text-align:center;padding:18px;background:var(--surface-3);border-radius:14px;border:1px solid var(--border);margin-bottom:12px;">
+            <div id="rf-hint" style="font-size:0.8rem;font-weight:700;color:var(--muted);">Target Beejank</div>
+            <div id="rf-eq" style="font-size:2rem;font-weight:900;">47 × 38 = ?</div>
+          </div>
+          <div class="grid grid-2" id="rf-options"></div>
+        </div>
+      </div>
+
+      <!-- Game 3: Vedic Lightning Compare -->
+      <div class="card" id="arcade-duel" style="display:none;max-width:680px;margin:0 auto;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="font-size:1.25rem;font-weight:900;">⚔️ Vedic Lightning Compare (30s)</h2>
+            <p style="font-size:0.82rem;color:var(--muted);">Pick the expression as fast as you can with streak multipliers!</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-danger">⏱️ <span id="duel-time">30</span>s</span>
+            <span class="badge badge-success">Score: <span id="duel-score">0</span></span>
+            <span class="badge badge-accent">Streak: <span id="duel-streak">0</span></span>
+          </div>
+        </div>
+        <button class="btn btn-accent" id="btn-duel-start" style="margin-bottom:12px;">🚀 Start 30s Duel</button>
+        <div id="duel-stage" style="display:none;text-align:center;">
+          <div class="badge badge-primary" id="duel-mode" style="font-size:0.9rem;padding:6px 14px;margin-bottom:14px;">PICK THE LARGER</div>
+          <div class="grid grid-2">
+            <button class="duel-btn" id="duel-left">65²</button>
+            <button class="duel-btn" id="duel-right">98 × 43</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FLASHCARDS & A4 WORKSHEET ==================== -->
+    <section id="tab-study" class="tab-panel">
+      <!-- Flashcards -->
+      <div class="card" id="study-flashcard-box" style="text-align:center;margin-bottom:18px;">
+        <h2 style="font-size:1.25rem;font-weight:900;">🗂 3D Flip Flashcards (Spacebar to Flip)</h2>
+        <p style="font-size:0.82rem;color:var(--muted);">Tap card or press Spacebar to flip. <span id="fc-counter">1 / 16</span></p>
+        <div class="flash-stage">
+          <div class="flash-card" id="fc-card">
+            <div class="flash-face flash-front">
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="fc-badge">SUTRA #1</span>
+              <div id="fc-front-hi" style="font-size:1.4rem;font-weight:900;">एकाधिकेन पूर्वेण</div>
+              <div id="fc-front-en" style="font-size:1rem;font-weight:700;opacity:0.9;">Ekadhikena Purvena</div>
+            </div>
+            <div class="flash-face flash-back">
+              <span class="badge badge-primary">Meaning & Example</span>
+              <div id="fc-back-mean" style="font-size:1.05rem;font-weight:800;"></div>
+              <div id="fc-back-ex" class="sutra-ex" style="width:100%;max-width:400px;"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;">
+          <button class="btn btn-outline btn-sm" id="btn-fc-prev">⏮ Prev</button>
+          <button class="btn btn-outline btn-sm" id="btn-fc-speak">🔊 Speak Card</button>
+          <button class="btn btn-accent btn-sm" id="btn-fc-shuffle">🔀 Shuffle</button>
+          <button class="btn btn-outline btn-sm" id="btn-fc-next">Next ⏭</button>
+        </div>
+      </div>
+
+      <!-- A4 Worksheet -->
+      <div class="card no-print">
+        <h2 style="font-size:1.25rem;font-weight:900;margin-bottom:8px;">🖨️ Printable A4 Worksheet Generator</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+          <div class="field"><label>Questions</label>
+            <select class="select" id="ws-count"><option value="10">10</option><option value="15">15</option><option value="20">20</option></select>
+          </div>
+          <div class="field"><label>Difficulty</label>
+            <select class="select" id="ws-diff">
+              <option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;font-weight:700;padding-bottom:8px;">
+            <input type="checkbox" id="ws-show-key" checked /> Include Answer Key
+          </label>
+          <button class="btn btn-primary btn-sm" id="btn-ws-gen">🔄 Regenerate</button>
+          <button class="btn btn-accent btn-sm" id="btn-ws-print">🖨️ Print A4</button>
+          <button class="btn btn-success btn-sm" id="btn-ws-wa">📲 WhatsApp Share</button>
+        </div>
+      </div>
+
+      <div class="ws-sheet">
+        <div class="ws-header">
+          <div>
+            <h2 style="font-size:1.3rem;font-weight:900;">Vedic Maths Practice Worksheet</h2>
+            <p style="font-size:0.8rem;color:#475569;font-weight:700;">Science Centre Learning Hub • Guided by Vishwendra Sir • Vishwa Tech Group • 6350248088</p>
+          </div>
+          <div style="font-size:0.82rem;font-weight:700;text-align:right;">
+            <div>Name: ____________________</div>
+            <div>Date: ________ &nbsp; Marks: ___ / <span id="ws-total">10</span></div>
+          </div>
+        </div>
+        <div class="ws-grid" id="ws-questions"></div>
+        <div class="ws-ans-key" id="ws-ans-key">
+          <h4 style="font-size:0.88rem;font-weight:900;margin-bottom:6px;">Answer Key</h4>
+          <div id="ws-answers" style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.85rem;font-weight:700;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. HD POSTER GENERATOR (1080×1080) ==================== -->
+    <section id="tab-posters" class="tab-panel">
+      <div class="card">
+        <h2 style="font-size:1.3rem;font-weight:900;margin-bottom:14px;">🎨 HD Study Poster Generator (1080×1080)</h2>
+        <div class="grid grid-2" style="align-items:start;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field"><label>Select Sutra</label><select class="select" id="poster-sutra"></select></div>
+            <div class="field"><label>Theme</label>
+              <select class="select" id="poster-theme">
+                <option value="indigo">Cosmic Indigo</option>
+                <option value="emerald">Emerald Forest</option>
+                <option value="sunset">Royal Sunset</option>
+              </select>
+            </div>
+            <div class="field"><label>Tip / Example Line</label><input class="input" id="poster-tip" type="text" value="Example: 65² = (6×7) | 25 = 4225" /></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-primary" id="btn-poster-dl">⬇️ Download PNG</button>
+              <button class="btn btn-success" id="btn-poster-wa">📲 WhatsApp Share</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;">
+            <canvas id="poster-canvas" class="preview-canvas" width="1080" height="1080"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. LEADERBOARD & CERTIFICATE ==================== -->
+    <section id="tab-leaderboard" class="tab-panel">
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2 style="font-size:1.3rem;font-weight:900;">🏆 Student Leaderboard</h2>
+            <p style="font-size:0.82rem;color:var(--muted);">Click any column header to sort attempts.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-success btn-sm" id="btn-lb-csv">📊 Export CSV</button>
+            <button class="btn btn-danger btn-sm" id="btn-lb-clear">🗑️ Clear</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-sort="name">Student ↕</th>
+                <th data-sort="diff">Difficulty ↕</th>
+                <th data-sort="score">Score ↕</th>
+                <th data-sort="acc">Accuracy ↕</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="lb-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.3rem;font-weight:900;margin-bottom:14px;">🎓 HD Certificate of Excellence (1200×850)</h2>
+        <div class="grid grid-2" style="align-items:start;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field"><label>Student Name</label><input class="input" id="cert-name" type="text" value="Aarav Sharma" /></div>
+            <div class="field"><label>Award Title</label><input class="input" id="cert-title" type="text" value="Vedic Maths Speed Master" /></div>
+            <div class="field"><label>Score / Accuracy</label><input class="input" id="cert-score" type="text" value="18 / 20 (90% Accuracy)" /></div>
+            <div class="field"><label>Date</label><input class="input" id="cert-date" type="text" /></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-primary" id="btn-cert-dl">⬇️ Download PNG</button>
+              <button class="btn btn-accent" id="btn-cert-print">🖨️ Print Certificate</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;">
+            <canvas id="cert-canvas" class="preview-canvas" width="1200" height="850"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer no-print">
+    <strong style="color:var(--text);">Vedic Maths Master Pro • वैदिक गणित मास्टर प्रो</strong><br/>
+    Science Centre Learning Hub • Guided by Vishwendra Sir • Vishwa Tech Group • 6350248088
+  </footer>
+
+  <div class="toast" id="toast">Ready!</div>
+
+  <!-- ==================== CLEAN STANDALONE JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      (function () {
+        'use strict';
+
+        // ---------- 1. DATA ----------
+        const SUTRAS = [
+          { id: 1, cat: 'Multiplication / Square', hi: 'एकाधिकेन पूर्वेण', name: 'Ekadhikena Purvena', meanEn: 'By one more than the previous one', meanHi: 'पिछले अंक से एक अधिक द्वारा', ex: '65² = (6×7)|25 = 4225' },
+          { id: 2, cat: 'Base / Complement', hi: 'निखिलं नवतश्चरमं दशतः', name: 'Nikhilam Navatashcaramam Dashatah', meanEn: 'All from 9 and the last from 10', meanHi: 'सभी 9 से और अंतिम 10 से', ex: '1000 − 364 = 636' },
+          { id: 3, cat: 'General Multiply', hi: 'ऊर्ध्वतिर्यग्भ्याम्', name: 'Urdhva Tiryagbhyam', meanEn: 'Vertically and crosswise', meanHi: 'सीधा (ऊर्ध्व) और तिरछा (तिर्यक)', ex: '23 × 42 = 966' },
+          { id: 4, cat: 'Algebra / Division', hi: 'परावर्त्य योजयेत्', name: 'Paravartya Yojayet', meanEn: 'Transpose and apply', meanHi: 'पक्षांतरण करें और लागू करें', ex: 'Linear equations & division near base' },
+          { id: 5, cat: 'Algebra', hi: 'शून्यं साम्यसमुच्चये', name: 'Shunyam Samyasamuccaye', meanEn: 'When the sum is the same, that sum is zero', meanHi: 'समुच्चय समान हो तो वह शून्य है', ex: 'Instant root finding for equal sums' },
+          { id: 6, cat: 'Equations', hi: 'आनुरूप्ये शून्यमन्यत्', name: 'Anurupyena Shunyamanyat', meanEn: 'If one is in ratio, the other one is zero', meanHi: 'एक अनुपात में हो तो दूसरा शून्य है', ex: 'Fast 2×2 simultaneous equations' },
+          { id: 7, cat: 'Equations', hi: 'संकलनव्यवकलनाभ्याम्', name: 'Sankalana-Vyavakalanabhyam', meanEn: 'By addition and by subtraction', meanHi: 'जोड़ और घटाव द्वारा', ex: 'Add & subtract symmetric equations' },
+          { id: 8, cat: 'Quadratics', hi: 'पूरणापूरणाभ्याम्', name: 'Puranapuranabhyam', meanEn: 'By the completion or non-completion', meanHi: 'पूर्ण या अपूर्ण करने से', ex: 'Completing the square quickly' },
+          { id: 9, cat: 'Calculus', hi: 'चलनकलनाभ्याम्', name: 'Chalana-Kalanabhyam', meanEn: 'Differences and similarities', meanHi: 'अंतर और कलन द्वारा', ex: 'Differential & discriminant check' },
+          { id: 10, cat: 'Squares / Cubes', hi: 'यावदूनम्', name: 'Yaavadunam', meanEn: 'Whatever the extent of its deficiency', meanHi: 'जितनी कमी या अधिकता हो', ex: '97² = (97−3)|(3²) = 9409' },
+          { id: 11, cat: 'Averages', hi: 'व्यष्टिसमष्टिः', name: 'Vyashtisamanstih', meanEn: 'Part and whole', meanHi: 'अंश और संपूर्ण', ex: 'Assumed mean average shortcut' },
+          { id: 12, cat: 'Decimals', hi: 'शेषाण्यङ्केन चरमेण', name: 'Shesanyankena Charamena', meanEn: 'The remainders by the last digit', meanHi: 'शेषफल अंतिम अंक द्वारा', ex: 'Recurring decimals like 1/7, 1/19' },
+          { id: 13, cat: 'Fractions', hi: 'सोपान्त्यद्वयमन्त्यम्', name: 'Sopantyadvayamantyam', meanEn: 'The ultimate and twice the penultimate', meanHi: 'अंतिम और उपांत्य का दोगुना', ex: 'Special fractional equations' },
+          { id: 14, cat: 'Special Multiply', hi: 'एकन्यूनेन पूर्वेण', name: 'Ekanyunena Purvena', meanEn: 'By one less than the previous one', meanHi: 'पिछले से एक कम द्वारा', ex: '47 × 99 = 46 | 53 = 4653' },
+          { id: 15, cat: 'Verification', hi: 'गुणितसमुच्चयः', name: 'Gunitasamuchyah', meanEn: 'Product of sum equals sum of product', meanHi: 'गुणनफलों का योग = योग का गुणनफल', ex: 'Factorization check at x = 1' },
+          { id: 16, cat: 'Verification', hi: 'गुणकसमुच्चयः', name: 'Gunakasamuchyah', meanEn: 'Factors of the sum equal sum of factors', meanHi: 'गुणनखंडों का योग बराबर होता है', ex: 'Beejank & factor verification' }
+        ];
+
+        const I18N = {
+          en: {
+            appTitle: 'Vedic Maths Master Pro',
+            heroTitle: 'Master Mental Maths 5× Faster!',
+            heroSub: 'Learn all 16 authentic Vedic Sutras, practice with 16 live step-by-step solvers, play 60-second speed drills & 3 arcade games, print A4 worksheets, and generate HD posters & certificates.',
+            dailyBadge: 'Daily Vedic Challenge',
+            kpiSolved: 'Questions Solved', kpiSolvedSub: 'Across all speed drills',
+            kpiAccuracy: 'Accuracy %', kpiAccuracySub: 'Target: 95%+',
+            kpiStreak: 'Current Streak',
+            kpiMastered: 'Mastered Sutras', kpiMasteredSub: '+20 XP per sutra',
+            kpiXP: 'XP & Level',
+            qlSolvers: '16 Interactive Solvers', qlSolversSub: 'Animated 3-digit SVG + Voice read-aloud.',
+            qlArcade: '3 Arcade Games', qlArcadeSub: 'Memory Blitz, Rapid-Fire & Lightning Duel.',
+            qlCert: 'Certificates & Ranks', qlCertSub: '1200×850 HD Certificate PNG & CSV.',
+            dataTitle: 'Progress Backup & Data Management',
+            dataSub: 'Export CSV, backup/restore JSON, or reset progress safely.',
+            sutrasTitle: '16 Core Vedic Maths Sutras',
+            sutrasSub: 'Sanskrit name, meaning, category, example, filter, and mastery toggle (+20 XP each).',
+            nav: ['🏠 Home', '📜 16 Sutras', '🧮 16 Solvers', '⚡ Speed Drill', '🎮 Arcade Games', '🗂 Flashcards & Worksheet', '🎨 HD Poster', '🏆 Leaderboard & Cert']
+          },
+          hi: {
+            appTitle: 'वैदिक गणित मास्टर प्रो',
+            heroTitle: 'मानसिक गणित में 5× तेज़ बनें!',
+            heroSub: 'सभी 16 प्रामाणिक वैदिक सूत्र सीखें, 16 लाइव सॉल्वर से अभ्यास करें, 60-सेकंड स्पीड ड्रिल व 3 आर्केड गेम्स खेलें, A4 वर्कशीट प्रिंट करें और HD पोस्टर व सर्टिफिकेट बनाएँ।',
+            dailyBadge: 'दैनिक वैदिक चुनौती',
+            kpiSolved: 'हल किए गए प्रश्न', kpiSolvedSub: 'सभी स्पीड ड्रिल में',
+            kpiAccuracy: 'सटीकता %', kpiAccuracySub: 'लक्ष्य: 95%+',
+            kpiStreak: 'वर्तमान स्ट्रीक',
+            kpiMastered: 'सीखे गए सूत्र', kpiMasteredSub: '+20 XP प्रति सूत्र',
+            kpiXP: 'XP व लेवल',
+            qlSolvers: '16 इंटरएक्टिव सॉल्वर', qlSolversSub: 'एनिमेटेड 3-अंकीय SVG व वॉयस रीडिंग।',
+            qlArcade: '3 आर्केड गेम्स', qlArcadeSub: 'मेमोरी ब्लिट्ज़, रैपिड-फायर व लाइटनिंग डुएल।',
+            qlCert: 'सर्टिफिकेट व रैंक', qlCertSub: '1200×850 HD सर्टिफिकेट PNG व CSV।',
+            dataTitle: 'प्रोग्रेस बैकअप व डेटा प्रबंधन',
+            dataSub: 'CSV एक्सपोर्ट, JSON बैकअप/रीस्टोर या सुरक्षित रीसेट करें।',
+            sutrasTitle: '16 मुख्य वैदिक गणित सूत्र',
+            sutrasSub: 'संस्कृत नाम, अर्थ, श्रेणी, उदाहरण, फ़िल्टर और मास्टरी टॉगल (+20 XP प्रत्येक)।',
+            nav: ['🏠 होम', '📜 16 सूत्र', '🧮 16 सॉल्वर', '⚡ स्पीड ड्रिल', '🎮 आर्केड गेम्स', '🗂 फ्लैशकार्ड व वर्कशीट', '🎨 HD पोस्टर', '🏆 लीडरबोर्ड व सर्टिफिकेट']
+          }
+        };
+
+        // ---------- 2. STATE ----------
+        const STORE_KEY = 'vmmp_pro_v4';
+        let state = {
+          theme: 'light',
+          lang: 'en',
+          audio: true,
+          solved: 0,
+          correct: 0,
+          streak: 0,
+          bestStreak: 0,
+          mastered: [],
+          bonusXP: 0,
+          dailyDoneDate: '',
+          dailyStreak: 0,
+          leaderboard: [],
+          mmBest: 0,
+          rfBest: 0
+        };
+
+        let quizTimer = null, mmTimer = null, rfTimer = null, duelTimer = null, u3Timer = null;
+        let audioCtx = null, resetArmed = false, clearLbArmed = false;
+        let lbSortKey = 'score', lbSortDir = -1;
+        let activeTab = 'home';
+
+        const TAB_ORDER = ['home', 'sutras', 'solvers', 'quiz', 'arcade', 'study', 'posters', 'leaderboard'];
+
+        // ---------- 3. HELPERS ----------
+        const $ = (id) => document.getElementById(id);
+
+        function loadState() {
+          try {
+            const raw = localStorage.getItem(STORE_KEY);
+            if (raw) {
+              const p = JSON.parse(raw);
+              if (p && typeof p === 'object') {
+                state = Object.assign({}, state, p);
+                if (!Array.isArray(state.mastered)) state.mastered = [];
+                if (!Array.isArray(state.leaderboard)) state.leaderboard = [];
+              }
+            }
+          } catch (e) {}
+        }
+
+        function saveState() {
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+        function digitalRoot(n) {
+          const v = Math.abs(parseInt(n, 10) || 0);
+          if (v === 0) return 0;
+          const r = v % 9;
+          return r === 0 ? 9 : r;
+        }
+
+        let toastTimer = null;
+        function toast(msg) {
+          const el = $('toast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        }
+
+        function beep(type) {
+          if (!state.audio) return;
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!audioCtx) audioCtx = new Ctx();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            if (type === 'ok') {
+              osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+              osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1);
+              gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+              osc.start(); osc.stop(audioCtx.currentTime + 0.16);
+            } else if (type === 'err') {
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+              gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+              osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+            } else {
+              osc.frequency.setValueAtTime(523, audioCtx.currentTime);
+              osc.frequency.setValueAtTime(659, audioCtx.currentTime + 0.1);
+              osc.frequency.setValueAtTime(784, audioCtx.currentTime + 0.2);
+              gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+              gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.36);
+              osc.start(); osc.stop(audioCtx.currentTime + 0.36);
+            }
+          } catch (e) {}
+        }
+
+        function speak(text) {
+          try {
+            if (!('speechSynthesis' in window)) {
+              toast('Voice Read-Aloud not supported in this browser.');
+              return;
+            }
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+            u.rate = 0.95;
+            window.speechSynthesis.speak(u);
+            toast(state.lang === 'hi' ? '🔊 बोलकर समझा रहे हैं...' : '🔊 Reading aloud...');
+          } catch (e) { toast('Unable to play voice.'); }
+        }
+
+        function cleanupTimers(nextTab) {
+          if (nextTab !== 'quiz' && quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+          if (nextTab !== 'solvers' && u3Timer) { clearInterval(u3Timer); u3Timer = null; }
+          if (nextTab !== 'arcade') {
+            if (mmTimer) { clearInterval(mmTimer); mmTimer = null; }
+            if (rfTimer) { clearInterval(rfTimer); rfTimer = null; }
+            if (duelTimer) { clearInterval(duelTimer); duelTimer = null; }
+          }
+          try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+        }
+
+        // ---------- 4. THEME / LANG / NAV ----------
+        function applyTheme() {
+          document.documentElement.setAttribute('data-theme', state.theme);
+          $('btn-theme').innerHTML = state.theme === 'dark' ? '☀️ <span>Light</span>' : '🌙 <span>Dark</span>';
+        }
+        function applyAudioBtn() {
+          $('btn-audio').innerHTML = state.audio ? '🔊 <span>Sound</span>' : '🔇 <span>Muted</span>';
+        }
+        function applyLang() {
+          const t = I18N[state.lang] || I18N.en;
+          $('app-title').textContent = t.appTitle;
+          $('hero-title').textContent = t.heroTitle;
+          $('hero-sub').textContent = t.heroSub;
+          $('btn-lang').textContent = state.lang === 'en' ? '🌐 हिंदी' : '🌐 English';
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const k = el.getAttribute('data-i18n');
+            if (t[k]) el.textContent = t[k];
+          });
+          document.querySelectorAll('#main-nav .nav-tab').forEach((btn, idx) => {
+            if (t.nav[idx]) btn.textContent = t.nav[idx];
+          });
+        }
+        function switchTab(id) {
+          if (!TAB_ORDER.includes(id)) return;
+          activeTab = id;
+          cleanupTimers(id);
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          document.querySelectorAll('#main-nav .nav-tab').forEach((b) => b.classList.remove('active'));
+          $('tab-' + id).classList.add('active');
+          document.querySelector(`#main-nav .nav-tab[data-tab="${id}"]`).classList.add('active');
+          if (id === 'home') updateKPIs();
+          if (id === 'sutras') renderSutras();
+          if (id === 'posters') { populatePosterSelect(); renderPoster(); }
+          if (id === 'leaderboard') { renderLeaderboard(); renderCertificate(); }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------- 5. HOME / KPI / DAILY CHALLENGE ----------
+        function updateKPIs() {
+          const acc = state.solved > 0 ? Math.round((state.correct / state.solved) * 100) : 0;
+          const xp = state.correct * 10 + state.mastered.length * 20 + (state.bonusXP || 0);
+          const lvl = Math.floor(xp / 200) + 1;
+          $('kpi-xp').textContent = `${xp} XP`;
+          $('kpi-level').textContent = `Level ${lvl} • ${lvl >= 5 ? 'Vedic Master' : lvl >= 3 ? 'Speed Scholar' : 'Beginner'}`;
+          $('kpi-solved').textContent = state.solved;
+          $('kpi-accuracy').textContent = acc + '%';
+          $('kpi-streak').textContent = `🔥 ${state.streak || 0}`;
+          $('kpi-best-streak').textContent = `Best: ${state.bestStreak || 0}`;
+          $('kpi-mastered').textContent = `${state.mastered.length}/16`;
+        }
+
+        let dailyAns = 0;
+        function todayKey() { return new Date().toISOString().slice(0, 10); }
+        function loadDailyChallenge() {
+          const key = todayKey();
+          let h = 0;
+          for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 10000;
+          let prompt = '', hint = '';
+          if (h % 3 === 0) {
+            const p = (h % 8) + 3, n = p * 10 + 5;
+            dailyAns = n * n; prompt = `${n}² = ?`; hint = 'Ekadhikena Purvena (ending in 5)';
+          } else if (h % 3 === 1) {
+            const a = 91 + (h % 9), b = 91 + ((h >> 2) % 9);
+            dailyAns = a * b; prompt = `${a} × ${b} = ?`; hint = 'Nikhilam Base 100';
+          } else {
+            const n = 12 + (h % 70);
+            dailyAns = n * 99; prompt = `${n} × 99 = ?`; hint = 'Ekanyunena Purvena (×99)';
+          }
+          $('daily-prompt').textContent = prompt;
+          $('daily-hint').textContent = hint;
+          $('daily-streak-badge').textContent = `🔥 ${state.dailyStreak || 0}d`;
+          const done = state.dailyDoneDate === key;
+          $('daily-input').disabled = done;
+          $('daily-btn').disabled = done;
+          if (done) { $('daily-input').value = dailyAns; $('daily-btn').textContent = '✅ Done (+25 XP)'; }
+          else { $('daily-btn').textContent = 'Check'; }
+        }
+        function checkDailyChallenge() {
+          const key = todayKey();
+          if (state.dailyDoneDate === key) return;
+          if (parseInt($('daily-input').value, 10) === dailyAns) {
+            state.dailyDoneDate = key;
+            state.dailyStreak = (state.dailyStreak || 0) + 1;
+            state.bonusXP += 25;
+            saveState(); updateKPIs(); loadDailyChallenge(); beep('done');
+            toast('🎉 Daily Challenge Solved! +25 XP');
+          } else {
+            beep('err'); toast('❌ Try again using the Vedic hint.');
+          }
+        }
+
+        // ---------- 6. EXPORT / BACKUP / RESET ----------
+        function downloadBlob(content, filename, type) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([content], { type }));
+          a.download = filename;
+          a.click();
+        }
+        function exportProgressCSV() {
+          const acc = state.solved > 0 ? Math.round((state.correct / state.solved) * 100) : 0;
+          const rows = [['Metric', 'Value'], ['Questions Solved', state.solved], ['Correct', state.correct], ['Accuracy %', acc], ['Streak', state.streak], ['Best Streak', state.bestStreak], ['Mastered Sutras', state.mastered.length], ['Bonus XP', state.bonusXP]];
+          downloadBlob(rows.map((r) => r.join(',')).join('\n'), 'vedic_maths_progress.csv', 'text/csv');
+          toast('CSV exported!');
+        }
+        function backupJSON() {
+          downloadBlob(JSON.stringify(state, null, 2), 'vedic_maths_backup.json', 'application/json');
+          toast('JSON backup downloaded!');
+        }
+        function restoreJSON(e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const obj = JSON.parse(String(ev.target.result));
+              if (typeof obj.solved === 'number') {
+                state = Object.assign({}, state, obj);
+                saveState(); applyTheme(); applyLang(); updateKPIs(); renderSutras(); loadDailyChallenge(); renderLeaderboard();
+                toast('Backup restored successfully!');
+              } else toast('Invalid backup file.');
+            } catch (err) { toast('Could not parse JSON.'); }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        }
+        function resetProgress() {
+          if (!resetArmed) {
+            resetArmed = true;
+            toast('Click Reset Progress again within 4s to confirm.');
+            setTimeout(() => { resetArmed = false; }, 4000);
+            return;
+          }
+          resetArmed = false;
+          state.solved = 0; state.correct = 0; state.streak = 0; state.bestStreak = 0;
+          state.mastered = []; state.bonusXP = 0; state.dailyDoneDate = ''; state.dailyStreak = 0;
+          saveState(); updateKPIs(); renderSutras(); loadDailyChallenge();
+          toast('Progress reset.');
+        }
+
+        // ---------- 7. 16 SUTRAS ----------
+        function toggleMastered(id) {
+          const i = state.mastered.indexOf(id);
+          if (i === -1) state.mastered.push(id); else state.mastered.splice(i, 1);
+          saveState(); updateKPIs(); renderSutras();
+        }
+        function renderSutras() {
+          const q = ($('sutra-search').value || '').toLowerCase();
+          const filter = $('sutra-filter').value;
+          const list = SUTRAS.filter((s) => {
+            const isM = state.mastered.includes(s.id);
+            if (filter === 'mastered' && !isM) return false;
+            if (filter === 'pending' && isM) return false;
+            return !q || s.name.toLowerCase().includes(q) || s.hi.includes(q) || s.meanEn.toLowerCase().includes(q) || s.meanHi.includes(q) || s.cat.toLowerCase().includes(q);
+          });
+          const grid = $('sutras-grid');
+          grid.innerHTML = list.map((s) => {
+            const isM = state.mastered.includes(s.id);
+            return `
+              <div class="sutra-card ${isM ? 'mastered' : ''}">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+                    <span class="badge badge-primary">#${s.id} • ${s.cat}</span>
+                    <button class="btn ${isM ? 'btn-success' : 'btn-outline'} btn-sm" data-master-id="${s.id}">${isM ? '✅ Mastered' : 'Mark Mastered'}</button>
+                  </div>
+                  <div style="font-size:1.05rem;font-weight:800;color:var(--accent);">${s.hi}</div>
+                  <div style="font-size:0.92rem;font-weight:700;">${s.name}</div>
+                  <div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">${state.lang === 'hi' ? s.meanHi : s.meanEn}</div>
+                </div>
+                <div class="sutra-ex">💡 ${s.ex}</div>
+              </div>`;
+          }).join('') || `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No sutras match your filter.</div>`;
+          grid.querySelectorAll('[data-master-id]').forEach((b) => b.addEventListener('click', () => toggleMastered(Number(b.dataset.masterId))));
+        }
+
+        // ---------- 8. ALL 16 SOLVERS ----------
+        function solveEkadhikena() {
+          const n = Math.abs(parseInt($('ek-num').value, 10) || 65);
+          if (n % 10 !== 5) { $('ek-out').innerHTML = `<div class="step-box" style="color:var(--danger);font-weight:700;">Enter a number ending in 5 (e.g., 25, 65, 115).</div>`; return; }
+          const p = Math.floor(n / 10);
+          $('ek-out').innerHTML = `<div class="step-box"><div><strong>Step 1:</strong> Prefix = <b>${p}</b></div><div><strong>Step 2:</strong> ${p} × (${p}+1) = <b>${p * (p + 1)}</b></div><div><strong>Step 3:</strong> Append <b>25</b></div></div><div class="answer-banner"><span>Final Answer</span><span>${n}² = ${n * n}</span></div>`;
+        }
+        function solveNikhilam() {
+          const a = parseInt($('nk-a').value, 10) || 96, b = parseInt($('nk-b').value, 10) || 98, base = parseInt($('nk-base').value, 10) || 100;
+          const da = a - base, db = b - base;
+          $('nk-out').innerHTML = `<div class="step-box"><div><strong>Deviations from ${base}:</strong> ${da >= 0 ? '+' : ''}${da}, ${db >= 0 ? '+' : ''}${db}</div><div><strong>Left:</strong> ${a} + (${db}) = <b>${a + db}</b> | <strong>Right:</strong> (${da})×(${db}) = <b>${da * db}</b></div></div><div class="answer-banner"><span>Final Answer</span><span>${a} × ${b} = ${a * b}</span></div>`;
+        }
+        function solveUrdhva2() {
+          const a = Math.min(99, Math.max(10, parseInt($('u2-a').value, 10) || 23));
+          const b = Math.min(99, Math.max(10, parseInt($('u2-b').value, 10) || 42));
+          const a1 = Math.floor(a / 10), a0 = a % 10, b1 = Math.floor(b / 10), b0 = b % 10;
+          const steps = [
+            { t: 'Step 1: Right Vertical', e: `${a0}×${b0} = ${a0 * b0}`, svg: `<line x1="75" y1="24" x2="75" y2="56" stroke="#ea580c" stroke-width="3"/>` },
+            { t: 'Step 2: Crosswise', e: `${a1}×${b0}+${a0}×${b1} = ${a1 * b0 + a0 * b1}`, svg: `<line x1="35" y1="24" x2="75" y2="56" stroke="#4f46e5" stroke-width="3"/><line x1="75" y1="24" x2="35" y2="56" stroke="#059669" stroke-width="3"/>` },
+            { t: 'Step 3: Left Vertical', e: `${a1}×${b1} = ${a1 * b1}`, svg: `<line x1="35" y1="24" x2="35" y2="56" stroke="#ea580c" stroke-width="3"/>` }
+          ];
+          $('u2-out').innerHTML = `<div class="grid grid-3" style="margin-top:12px;">${steps.map((st) => `<div class="step-box" style="margin-top:0;text-align:center;"><div style="font-size:0.78rem;font-weight:800;color:var(--muted);">${st.t}</div><svg viewBox="0 0 110 80" style="width:110px;height:80px;margin:4px auto;display:block;">${st.svg}<text x="35" y="18" text-anchor="middle" fill="currentColor" font-weight="800" font-size="14">${a1}</text><text x="75" y="18" text-anchor="middle" fill="currentColor" font-weight="800" font-size="14">${a0}</text><text x="35" y="72" text-anchor="middle" fill="currentColor" font-weight="800" font-size="14">${b1}</text><text x="75" y="72" text-anchor="middle" fill="currentColor" font-weight="800" font-size="14">${b0}</text></svg><div style="font-weight:800;">${st.e}</div></div>`).join('')}</div><div class="answer-banner"><span>Final Answer</span><span>${a} × ${b} = ${a * b}</span></div>`;
+        }
+
+        let u3StepIdx = 0;
+        function renderU3Step() {
+          const a = Math.min(999, Math.max(100, parseInt($('u3-a').value, 10) || 123));
+          const b = Math.min(999, Math.max(100, parseInt($('u3-b').value, 10) || 321));
+          const [a2, a1, a0] = String(a).split('').map(Number);
+          const [b2, b1, b0] = String(b).split('').map(Number);
+          const defs = [
+            { title: 'Step 1/5: Right Vertical (I)', eq: `${a0}×${b0} = ${a0 * b0}`, lines: `<line x1="150" y1="26" x2="150" y2="68" stroke="#ea580c" stroke-width="4"/>` },
+            { title: 'Step 2/5: Right Crosswise (X)', eq: `${a1}×${b0}+${a0}×${b1} = ${a1 * b0 + a0 * b1}`, lines: `<line x1="95" y1="26" x2="150" y2="68" stroke="#4f46e5" stroke-width="3"/><line x1="150" y1="26" x2="95" y2="68" stroke="#059669" stroke-width="3"/>` },
+            { title: 'Step 3/5: Star Cross (*)', eq: `${a2}×${b0}+${a1}×${b1}+${a0}×${b2} = ${a2 * b0 + a1 * b1 + a0 * b2}`, lines: `<line x1="40" y1="26" x2="150" y2="68" stroke="#ea580c" stroke-width="3"/><line x1="95" y1="26" x2="95" y2="68" stroke="#4f46e5" stroke-width="3"/><line x1="150" y1="26" x2="40" y2="68" stroke="#059669" stroke-width="3"/>` },
+            { title: 'Step 4/5: Left Crosswise (X)', eq: `${a2}×${b1}+${a1}×${b2} = ${a2 * b1 + a1 * b2}`, lines: `<line x1="40" y1="26" x2="95" y2="68" stroke="#4f46e5" stroke-width="3"/><line x1="95" y1="26" x2="40" y2="68" stroke="#059669" stroke-width="3"/>` },
+            { title: 'Step 5/5: Left Vertical (I)', eq: `${a2}×${b2} = ${a2 * b2}`, lines: `<line x1="40" y1="26" x2="40" y2="68" stroke="#ea580c" stroke-width="4"/>` }
+          ];
+          const cur = defs[u3StepIdx % 5];
+          $('u3-out').innerHTML = `
+            <div class="step-box" style="text-align:center;">
+              <div style="font-weight:800;color:var(--primary);">${cur.title}</div>
+              <svg viewBox="0 0 190 95" style="width:220px;height:110px;margin:6px auto;display:block;">
+                ${cur.lines}
+                <text x="40" y="20" text-anchor="middle" fill="currentColor" font-weight="900" font-size="16">${a2}</text>
+                <text x="95" y="20" text-anchor="middle" fill="currentColor" font-weight="900" font-size="16">${a1}</text>
+                <text x="150" y="20" text-anchor="middle" fill="currentColor" font-weight="900" font-size="16">${a0}</text>
+                <text x="40" y="86" text-anchor="middle" fill="currentColor" font-weight="900" font-size="16">${b2}</text>
+                <text x="95" y="86" text-anchor="middle" fill="currentColor" font-weight="900" font-size="16">${b1}</text>
+                <text x="150" y="86" text-anchor="middle" fill="currentColor" font-weight="900" font-size="16">${b0}</text>
+              </svg>
+              <div style="font-size:1.05rem;font-weight:800;">${cur.eq}</div>
+            </div>
+            <div class="answer-banner"><span>Final Answer</span><span>${a} × ${b} = ${a * b}</span></div>`;
+        }
+
+        function solveMult11() {
+          const n = Math.abs(parseInt($('m11-num').value, 10) || 47), m = parseInt($('m11-mult').value, 10) || 11;
+          const detail = m === 11 ? `(${n}×10) + ${n} = ${n * 10} + ${n}` : `(${n}×100) + (${n}×10) + ${n}`;
+          $('m11-out').innerHTML = `<div class="step-box"><strong>Mental Breakdown:</strong> ${detail}</div><div class="answer-banner"><span>Final Answer</span><span>${n} × ${m} = ${n * m}</span></div>`;
+        }
+        function solveMult99() {
+          const n = Math.abs(parseInt($('m99-num').value, 10) || 47), m = parseInt($('m99-mult').value, 10) || 99;
+          const base = m + 1;
+          $('m99-out').innerHTML = `<div class="step-box"><strong>Formula:</strong> (${n} × ${base}) − ${n} = ${n * base} − ${n} | Or Left = ${n - 1}, Right = ${base - n}</div><div class="answer-banner"><span>Final Answer</span><span>${n} × ${m} = ${n * m}</span></div>`;
+        }
+        function solveDuplex() {
+          const n = Math.abs(parseInt($('dp-num').value, 10) || 234), s = String(n);
+          if (s.length < 2 || s.length > 3) { $('dp-out').innerHTML = `<div class="step-box" style="color:var(--danger);font-weight:700;">Enter 10–999.</div>`; return; }
+          const d = s.split('').map(Number);
+          const parts = d.length === 2 ? [`D(${d[0]})=${d[0] ** 2}`, `D(${d[0]}${d[1]})=${2 * d[0] * d[1]}`, `D(${d[1]})=${d[1] ** 2}`] : [`D(${d[0]})=${d[0] ** 2}`, `D(${d[0]}${d[1]})=${2 * d[0] * d[1]}`, `D(${s})=${2 * d[0] * d[2] + d[1] ** 2}`, `D(${d[1]}${d[2]})=${2 * d[1] * d[2]}`, `D(${d[2]})=${d[2] ** 2}`];
+          $('dp-out').innerHTML = `<div class="step-box"><strong>Duplex Terms:</strong> ${parts.join(' | ')} (carry right → left)</div><div class="answer-banner"><span>Final Answer</span><span>${n}² = ${n * n}</span></div>`;
+        }
+        function solveVinTo() {
+          const n = Math.abs(parseInt($('vin-num').value, 10) || 289);
+          const digits = String(n).split('').map(Number);
+          let carry = 0;
+          const out = [];
+          for (let i = digits.length - 1; i >= 0; i--) {
+            let d = digits[i] + carry;
+            if (d > 5) { out.unshift(d - 10); carry = 1; }
+            else { out.unshift(d); carry = 0; }
+          }
+          if (carry) out.unshift(carry);
+          const bar = out.map((x) => (x < 0 ? `${Math.abs(x)}\u0304` : String(x))).join('');
+          $('vin-out').innerHTML = `<div class="answer-banner"><span>Vinculum Form (${n})</span><span>${bar} &nbsp; (${out.join(',')})</span></div>`;
+        }
+        function solveVinFrom() {
+          const raw = $('vin-back').value || '3,-1,-1';
+          const parts = raw.split(',').map((x) => parseInt(x.trim(), 10) || 0);
+          let val = 0;
+          parts.forEach((d) => { val = val * 10 + d; });
+          $('vin-back-out').innerHTML = `<div class="answer-banner"><span>Normal Value</span><span>${val}</span></div>`;
+        }
+        function solveBeejank() {
+          const a = parseInt($('bj-a').value, 10) || 0, b = parseInt($('bj-b').value, 10) || 0, op = $('bj-op').value, ans = parseInt($('bj-ans').value, 10) || 0;
+          const da = digitalRoot(a), db = digitalRoot(b);
+          const exp = op === '*' ? digitalRoot(da * db) : digitalRoot(da + db), got = digitalRoot(ans), ok = exp === got;
+          $('bj-out').innerHTML = `<div class="step-box">Beejank(${a})=${da}, Beejank(${b})=${db} → Expected <b>${exp}</b> | Your Answer Beejank=${got}</div><div class="answer-banner" style="background:${ok ? 'var(--success-soft)' : 'var(--danger-soft)'};border-color:${ok ? 'var(--success)' : 'var(--danger)'};color:${ok ? 'var(--success)' : 'var(--danger)'};"><span>${ok ? '✅ Matches!' : '❌ Mismatch!'}</span><span>Exact: ${op === '*' ? a * b : a + b}</span></div>`;
+        }
+        function solveComplements() {
+          const n = Math.abs(parseInt($('cp-num').value, 10) || 364), base = parseInt($('cp-base').value, 10) || 1000;
+          if (n >= base) { $('cp-out').innerHTML = `<div class="step-box" style="color:var(--danger);font-weight:700;">Number must be < ${base}.</div>`; return; }
+          $('cp-out').innerHTML = `<div class="step-box">All from 9, last from 10.</div><div class="answer-banner"><span>Complement from ${base}</span><span>${base - n}</span></div>`;
+        }
+        function renderMatrix() {
+          let html = `<table class="matrix-table"><thead><tr><th>×</th>`;
+          for (let j = 1; j <= 12; j++) html += `<th>${j}</th>`;
+          html += `</tr></thead><tbody>`;
+          for (let i = 1; i <= 12; i++) {
+            html += `<tr><th>${i}</th>`;
+            for (let j = 1; j <= 12; j++) html += `<td data-m="${i} × ${j} = ${i * j}">${i * j}</td>`;
+            html += `</tr>`;
+          }
+          html += `</tbody></table>`;
+          $('matrix-out').innerHTML = html;
+          $('matrix-out').querySelectorAll('td').forEach((td) => td.addEventListener('click', () => { toast(td.dataset.m); beep('ok'); }));
+        }
+        function solveCubeRoot() {
+          const n = Math.abs(parseInt($('cr-num').value, 10) || 175616);
+          const root = Math.round(Math.cbrt(n)), exact = root ** 3 === n;
+          const left = Math.floor(n / 1000);
+          let t = 0; while ((t + 1) ** 3 <= left) t++;
+          $('cr-out').innerHTML = `<div class="step-box">Left group = <b>${left}</b> → Tens = <b>${t}</b> | Unit digit = <b>${n % 10}</b></div><div class="answer-banner"><span>${exact ? 'Exact Cube Root' : 'Nearest'}</span><span>∛${n} = ${root}</span></div>`;
+        }
+        function solveDiv9() {
+          const n = Math.abs(parseInt($('d9-num').value, 10) || 231), div = parseInt($('d9-div').value, 10) || 9;
+          $('d9-out').innerHTML = `<div class="step-box">Split by ${div === 9 ? 1 : 2} right digit(s) and add carry from left.</div><div class="answer-banner"><span>${n} ÷ ${div}</span><span>Q = ${Math.floor(n / div)} | R = ${n % div}</span></div>`;
+        }
+        function solveSqrt() {
+          const n = Math.abs(parseInt($('sr-num').value, 10) || 3136);
+          const r = Math.sqrt(n), base = Math.round(r), exact = base * base === n;
+          const approx = (base + (n - base * base) / (2 * base)).toFixed(4);
+          $('sr-out').innerHTML = exact
+            ? `<div class="step-box">Perfect Square: Pair last 2 digits (${String(n % 100).padStart(2, '0')}).</div><div class="answer-banner"><span>Exact Square Root</span><span>√${n} = ${base}</span></div>`
+            : `<div class="step-box">Mental Approx: ${base} + (${n - base * base})/${2 * base}</div><div class="answer-banner"><span>Square Root ≈</span><span>${approx}</span></div>`;
+        }
+        function solveCube2() {
+          const n = Math.min(99, Math.max(11, parseInt($('c2-num').value, 10) || 23));
+          const a = Math.floor(n / 10), b = n % 10;
+          const t1 = a ** 3, t2 = a * a * b, t3 = a * b * b, t4 = b ** 3;
+          $('c2-out').innerHTML = `<div class="step-box">Row 1 (a³ | a²b | ab² | b³): <b>${t1} | ${t2} | ${t3} | ${t4}</b><br/>Double middle: <b>+ ${2 * t2} | + ${2 * t3}</b></div><div class="answer-banner"><span>Anurupyena Cube</span><span>${n}³ = ${n ** 3}</span></div>`;
+        }
+        function solveCalendar() {
+          const d = Math.min(31, Math.max(1, parseInt($('cal-d').value, 10) || 15));
+          const m = parseInt($('cal-m').value, 10) || 0;
+          const y = Math.min(2099, Math.max(1900, parseInt($('cal-y').value, 10) || 1947));
+          const mCodes = [0, 3, 3, 6, 1, 4, 6, 2, 5, 0, 3, 5];
+          const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+          const cCode = y >= 2000 ? 6 : 0, yy = y % 100, leap = Math.floor(yy / 4);
+          const isLeap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+          const adj = (isLeap && (m === 0 || m === 1)) ? -1 : 0;
+          const total = d + mCodes[m] + cCode + yy + leap + adj;
+          const dow = ((total % 7) + 7) % 7;
+          $('cal-out').innerHTML = `<div class="step-box">(${d}+${mCodes[m]}+${cCode}+${yy}+${leap}${adj ? '-1' : ''}) = ${total} → mod 7 = ${dow}</div><div class="answer-banner"><span>Day of Week</span><span>${days[dow]}</span></div>`;
+        }
+
+        // ---------- 9. 60s SPEED DRILL ----------
+        let qTime = 60, qScore = 0, qStreak = 0, qCurrent = null, qLog = [];
+        function makeQuizQ(diff) {
+          const pick = diff === 'easy' ? rand(0, 1) : diff === 'hard' ? rand(2, 3) : rand(0, 3);
+          if (pick === 0) { const n = rand(2, 11) * 10 + 5; return { prompt: `${n}² = ?`, ans: n * n, hint: 'Ekadhikena (5²)' }; }
+          if (pick === 1) { const a = rand(12, 85); return { prompt: `${a} × 11 = ?`, ans: a * 11, hint: 'Multiply by 11' }; }
+          if (pick === 2) { const a = rand(91, 99), b = rand(91, 99); return { prompt: `${a} × ${b} = ?`, ans: a * b, hint: 'Nikhilam Base 100' }; }
+          const n = rand(123, 9876);
+          return { prompt: `Beejank(${n}) = ?`, ans: digitalRoot(n), hint: 'Digital Root (1–9)' };
+        }
+        function nextQuizQ() {
+          qCurrent = makeQuizQ($('quiz-diff').value);
+          $('q-hint').textContent = qCurrent.hint;
+          $('q-prompt').textContent = qCurrent.prompt;
+          $('q-input').value = '';
+          $('q-input').focus();
+        }
+        function startQuiz() {
+          qTime = 60; qScore = 0; qStreak = 0; qLog = [];
+          $('quiz-setup').style.display = 'none'; $('quiz-results').style.display = 'none'; $('quiz-active').style.display = 'block';
+          $('q-timer').textContent = 60; $('q-score').textContent = 0; $('q-streak').textContent = 0;
+          nextQuizQ();
+          if (quizTimer) clearInterval(quizTimer);
+          quizTimer = setInterval(() => { qTime--; $('q-timer').textContent = qTime; if (qTime <= 0) finishQuiz(); }, 1000);
+        }
+        function finishQuiz() {
+          if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+          beep('done');
+          const acc = qLog.length ? Math.round((qScore / qLog.length) * 100) : 0;
+          const name = ($('quiz-student').value || 'Guest Student').trim();
+          const diff = $('quiz-diff').value;
+          if (qLog.length > 0) {
+            state.leaderboard.push({ name, diff, score: qScore, total: qLog.length, acc, date: new Date().toLocaleDateString() });
+            saveState();
+            $('cert-name').value = name;
+            $('cert-score').value = `${qScore} / ${qLog.length} (${acc}% Accuracy)`;
+            renderLeaderboard(); renderCertificate();
+          }
+          $('quiz-active').style.display = 'none'; $('quiz-results').style.display = 'block';
+          $('q-summary').textContent = `Solved ${qLog.length} | Correct: ${qScore} (${acc}% Accuracy). Saved to Leaderboard!`;
+          $('q-review-body').innerHTML = qLog.map((r) => `<tr><td><strong>${r.q}</strong></td><td>${r.u}</td><td><strong>${r.a}</strong></td><td><span class="badge ${r.ok ? 'badge-success' : 'badge-danger'}">${r.ok ? 'Correct' : 'Wrong'}</span></td></tr>`).join('');
+        }
+
+        // ---------- 10. ARCADE GAMES ----------
+        let mmTime = 60, mmMoves = 0, mmMatched = 0, mmFlipped = [], mmLock = false;
+        function startMemoryBlitz() {
+          if (mmTimer) clearInterval(mmTimer);
+          mmTime = 60; mmMoves = 0; mmMatched = 0; mmFlipped = []; mmLock = false;
+          $('mm-time').textContent = 60; $('mm-moves').textContent = 0;
+          const pick = SUTRAS.slice().sort(() => Math.random() - 0.5).slice(0, 8);
+          const deck = [];
+          pick.forEach((s) => {
+            deck.push({ id: s.id, label: state.lang === 'hi' ? s.hi : s.name });
+            deck.push({ id: s.id, label: state.lang === 'hi' ? s.meanHi : s.meanEn });
+          });
+          deck.sort(() => Math.random() - 0.5);
+          const grid = $('mm-grid');
+          grid.innerHTML = deck.map((c) => `<div class="mem-card hidden-face" data-id="${c.id}" data-label="${c.label.replace(/"/g, '&quot;')}">ॐ</div>`).join('');
+          grid.querySelectorAll('.mem-card').forEach((el) => {
+            el.addEventListener('click', () => {
+              if (mmLock || el.classList.contains('matched') || !el.classList.contains('hidden-face')) return;
+              el.classList.remove('hidden-face'); el.textContent = el.dataset.label;
+              mmFlipped.push(el);
+              if (mmFlipped.length === 2) {
+                mmMoves++; $('mm-moves').textContent = mmMoves;
+                const [a, b] = mmFlipped;
+                if (a.dataset.id === b.dataset.id) {
+                  a.classList.add('matched'); b.classList.add('matched'); mmMatched++; mmFlipped = []; beep('ok');
+                  if (mmMatched === 8) {
+                    clearInterval(mmTimer); mmTimer = null;
+                    const spent = 60 - mmTime;
+                    if (!state.mmBest || spent < state.mmBest) state.mmBest = spent;
+                    $('mm-best').textContent = state.mmBest + 's';
+                    state.bonusXP += 40; saveState(); updateKPIs(); beep('done');
+                    toast(`🎉 Won in ${spent}s! +40 XP`);
+                  }
+                } else {
+                  mmLock = true; beep('err');
+                  setTimeout(() => {
+                    a.classList.add('hidden-face'); a.textContent = 'ॐ';
+                    b.classList.add('hidden-face'); b.textContent = 'ॐ';
+                    mmFlipped = []; mmLock = false;
+                  }, 600);
+                }
+              }
+            });
+          });
+          mmTimer = setInterval(() => { mmTime--; $('mm-time').textContent = mmTime; if (mmTime <= 0) { clearInterval(mmTimer); mmTimer = null; mmLock = true; toast('⏰ Time up!'); } }, 1000);
+        }
+
+        let rfTime = 45, rfScore = 0, rfAns = 0;
+        function nextRFQ() {
+          const hard = $('rf-diff').value === 'hard';
+          const a = rand(hard ? 220 : 120, hard ? 880 : 420), b = rand(hard ? 150 : 90, hard ? 560 : 280);
+          rfAns = a * b;
+          const root = digitalRoot(rfAns), opts = [rfAns];
+          while (opts.length < 4) {
+            const c = rfAns + (rand(0, 1) ? 1 : -1) * rand(1, 8);
+            if (c > 0 && digitalRoot(c) !== root && !opts.includes(c)) opts.push(c);
+          }
+          opts.sort(() => Math.random() - 0.5);
+          $('rf-eq').textContent = `${a} × ${b} = ?`;
+          $('rf-hint').textContent = `Target Beejank (Digital Root): ${root}`;
+          const box = $('rf-options');
+          box.innerHTML = opts.map((v) => `<button class="rf-option" data-v="${v}">${v}</button>`).join('');
+          box.querySelectorAll('.rf-option').forEach((btn) => btn.addEventListener('click', () => {
+            if (!rfTimer) return;
+            if (Number(btn.dataset.v) === rfAns) { btn.classList.add('correct'); rfScore++; $('rf-score').textContent = rfScore; beep('ok'); setTimeout(nextRFQ, 180); }
+            else { btn.classList.add('wrong'); btn.disabled = true; beep('err'); }
+          }));
+        }
+        function startRapidFire() {
+          if (rfTimer) clearInterval(rfTimer);
+          rfTime = 45; rfScore = 0;
+          $('rf-time').textContent = 45; $('rf-score').textContent = 0; $('rf-best').textContent = state.rfBest || 0;
+          $('rf-stage').style.display = 'block'; nextRFQ();
+          rfTimer = setInterval(() => {
+            rfTime--; $('rf-time').textContent = rfTime;
+            if (rfTime <= 0) {
+              clearInterval(rfTimer); rfTimer = null;
+              if (rfScore > (state.rfBest || 0)) state.rfBest = rfScore;
+              state.bonusXP += rfScore * 5; saveState(); updateKPIs();
+              $('rf-best').textContent = state.rfBest; $('rf-stage').style.display = 'none'; beep('done');
+              toast(`🏁 Rapid-Fire done! Score: ${rfScore}`);
+            }
+          }, 1000);
+        }
+
+        let duelTime = 30, duelScore = 0, duelStreak = 0, duelLeftVal = 0, duelRightVal = 0, duelPickLarger = true;
+        function genDuelExpr() {
+          const t = rand(0, 2);
+          if (t === 0) { const n = rand(2, 9) * 10 + 5; return { label: `${n}²`, val: n * n }; }
+          if (t === 1) { const a = rand(12, 95); return { label: `${a} × 11`, val: a * 11 }; }
+          const a = rand(40, 99), b = rand(20, 60); return { label: `${a} × ${b}`, val: a * b };
+        }
+        function nextDuelQ() {
+          const L = genDuelExpr(); let R = genDuelExpr();
+          while (R.val === L.val) R = genDuelExpr();
+          duelLeftVal = L.val; duelRightVal = R.val;
+          duelPickLarger = rand(0, 1) === 1;
+          $('duel-mode').textContent = duelPickLarger ? 'PICK THE LARGER ▲' : 'PICK THE SMALLER ▼';
+          $('duel-left').textContent = L.label;
+          $('duel-right').textContent = R.label;
+        }
+        function pickDuel(side) {
+          if (!duelTimer) return;
+          const ok = duelPickLarger
+            ? (side === 'L' ? duelLeftVal > duelRightVal : duelRightVal > duelLeftVal)
+            : (side === 'L' ? duelLeftVal < duelRightVal : duelRightVal < duelLeftVal);
+          if (ok) {
+            duelStreak++;
+            duelScore += 10 * Math.min(4, Math.max(1, duelStreak));
+            beep('ok');
+          } else {
+            duelStreak = 0; beep('err');
+          }
+          $('duel-score').textContent = duelScore;
+          $('duel-streak').textContent = duelStreak;
+          nextDuelQ();
+        }
+        function startDuel() {
+          if (duelTimer) clearInterval(duelTimer);
+          duelTime = 30; duelScore = 0; duelStreak = 0;
+          $('duel-time').textContent = 30; $('duel-score').textContent = 0; $('duel-streak').textContent = 0;
+          $('duel-stage').style.display = 'block'; nextDuelQ();
+          duelTimer = setInterval(() => {
+            duelTime--; $('duel-time').textContent = duelTime;
+            if (duelTime <= 0) {
+              clearInterval(duelTimer); duelTimer = null;
+              state.bonusXP += Math.round(duelScore / 4); saveState(); updateKPIs();
+              $('duel-stage').style.display = 'none'; beep('done');
+              toast(`⚔️ Duel finished! Score: ${duelScore}`);
+            }
+          }, 1000);
+        }
+
+        // ---------- 11. FLASHCARDS & WORKSHEET ----------
+        let fcDeck = SUTRAS.slice(), fcIdx = 0;
+        function updateFlashcard() {
+          const s = fcDeck[fcIdx];
+          $('fc-card').classList.remove('flipped');
+          $('fc-counter').textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+          $('fc-badge').textContent = `SUTRA #${s.id}`;
+          $('fc-front-hi').textContent = s.hi;
+          $('fc-front-en').textContent = s.name;
+          $('fc-back-mean').textContent = state.lang === 'hi' ? s.meanHi : s.meanEn;
+          $('fc-back-ex').textContent = `💡 ${s.ex}`;
+        }
+        let lastWs = [];
+        function generateWorksheet() {
+          const count = parseInt($('ws-count').value, 10) || 10;
+          const diff = $('ws-diff').value;
+          $('ws-total').textContent = count;
+          lastWs = [];
+          for (let i = 0; i < count; i++) {
+            const t = diff === 'easy' ? i % 2 : diff === 'hard' ? (i % 3) + 1 : i % 4;
+            if (t === 0) { const n = rand(2, 12) * 10 + 5; lastWs.push({ q: `${n}² = ______`, a: n * n }); }
+            else if (t === 1) { const a = rand(12, 85); lastWs.push({ q: `${a} × 11 = ______`, a: a * 11 }); }
+            else if (t === 2) { const a = rand(91, 99), b = rand(91, 99); lastWs.push({ q: `${a} × ${b} = ______`, a: a * b }); }
+            else { const a = rand(111, 888); lastWs.push({ q: `1000 − ${a} = ______`, a: 1000 - a }); }
+          }
+          $('ws-questions').innerHTML = lastWs.map((x, i) => `<div class="ws-item">${i + 1}. &nbsp; ${x.q}</div>`).join('');
+          $('ws-answers').innerHTML = lastWs.map((x, i) => `<span>(${i + 1}) <b>${x.a}</b></span>`).join('');
+          $('ws-ans-key').style.display = $('ws-show-key').checked ? 'block' : 'none';
+        }
+
+        // ---------- 12. HD POSTER (1080×1080) ----------
+        function populatePosterSelect() {
+          const sel = $('poster-sutra'), prev = sel.value;
+          sel.innerHTML = SUTRAS.map((s) => `<option value="${s.id}">#${s.id} - ${state.lang === 'hi' ? s.hi : s.name}</option>`).join('');
+          if (prev) sel.value = prev;
+        }
+        function wrapText(ctx, text, x, y, maxW, lh) {
+          const words = text.split(' '); let line = '', cy = y;
+          for (let i = 0; i < words.length; i++) {
+            const test = line + words[i] + ' ';
+            if (ctx.measureText(test).width > maxW && i > 0) { ctx.fillText(line.trim(), x, cy); line = words[i] + ' '; cy += lh; }
+            else line = test;
+          }
+          ctx.fillText(line.trim(), x, cy); return cy;
+        }
+        function renderPoster() {
+          const canvas = $('poster-canvas'); if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const s = SUTRAS.find((x) => x.id === Number($('poster-sutra').value || 1)) || SUTRAS[0];
+          const pal = { indigo: ['#1e1b4b', '#3730a3', '#fb923c'], emerald: ['#022c22', '#047857', '#fcd34d'], sunset: ['#4c0519', '#c2410c', '#fde047'] }[$('poster-theme').value] || ['#1e1b4b', '#3730a3', '#fb923c'];
+          const g = ctx.createLinearGradient(0, 0, 1080, 1080); g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 6; ctx.strokeRect(40, 40, 1000, 1000);
+          ctx.textAlign = 'center'; ctx.fillStyle = pal[2]; ctx.font = 'bold 34px sans-serif';
+          ctx.fillText(`VEDIC MATHS SUTRA #${s.id}`, 540, 140);
+          ctx.fillStyle = '#fff'; ctx.font = '900 60px sans-serif';
+          const y1 = wrapText(ctx, state.lang === 'hi' ? s.hi : s.name, 540, 260, 900, 72);
+          ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.font = '700 36px sans-serif';
+          ctx.fillText(state.lang === 'hi' ? s.name : s.hi, 540, y1 + 70);
+          ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(100, 480, 880, 210);
+          ctx.fillStyle = '#fde68a'; ctx.font = 'bold 28px sans-serif';
+          ctx.fillText(state.lang === 'hi' ? 'अर्थ' : 'MEANING', 540, 535);
+          ctx.fillStyle = '#fff'; ctx.font = '700 36px sans-serif';
+          wrapText(ctx, state.lang === 'hi' ? s.meanHi : s.meanEn, 540, 598, 800, 48);
+          ctx.fillStyle = pal[2]; ctx.font = '800 34px sans-serif';
+          wrapText(ctx, $('poster-tip').value || s.ex, 540, 785, 880, 46);
+          ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(40, 912, 1000, 128);
+          ctx.fillStyle = '#fff'; ctx.font = '800 28px sans-serif';
+          ctx.fillText('Science Centre Learning Hub • Guided by Vishwendra Sir', 540, 964);
+          ctx.fillStyle = pal[2]; ctx.font = '700 25px sans-serif';
+          ctx.fillText('Vishwa Tech Group • 6350248088', 540, 1008);
+        }
+
+        // ---------- 13. LEADERBOARD & CERTIFICATE (1200×850) ----------
+        function renderLeaderboard() {
+          const tb = $('lb-body');
+          if (!state.leaderboard.length) {
+            tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">No attempts saved yet. Play the 60s Speed Drill!</td></tr>`;
+            return;
+          }
+          const rows = state.leaderboard.slice().sort((a, b) => {
+            const va = a[lbSortKey], vb = b[lbSortKey];
+            if (typeof va === 'number') return (va - vb) * lbSortDir;
+            return String(va).localeCompare(String(vb)) * lbSortDir;
+          });
+          tb.innerHTML = rows.map((r, i) => `<tr><td><strong>#${i + 1}</strong></td><td><strong>${r.name}</strong></td><td>${r.diff}</td><td>${r.score}/${r.total}</td><td><span class="badge ${r.acc >= 80 ? 'badge-success' : 'badge-accent'}">${r.acc}%</span></td><td>${r.date}</td></tr>`).join('');
+        }
+        function renderCertificate() {
+          const canvas = $('cert-canvas'); if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fffdf7'; ctx.fillRect(0, 0, 1200, 850);
+          ctx.strokeStyle = '#312e81'; ctx.lineWidth = 18; ctx.strokeRect(24, 24, 1152, 802);
+          ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 5; ctx.strokeRect(46, 46, 1108, 758);
+          ctx.textAlign = 'center'; ctx.fillStyle = '#ea580c'; ctx.font = 'bold 26px sans-serif';
+          ctx.fillText('SCIENCE CENTRE LEARNING HUB • VISHWA TECH GROUP', 600, 118);
+          ctx.fillStyle = '#1e1b4b'; ctx.font = '900 56px sans-serif';
+          ctx.fillText('CERTIFICATE OF EXCELLENCE', 600, 205);
+          ctx.fillStyle = '#475569'; ctx.font = 'italic 28px sans-serif';
+          ctx.fillText('This is proudly presented to', 600, 290);
+          ctx.fillStyle = '#312e81'; ctx.font = '900 64px sans-serif';
+          ctx.fillText($('cert-name').value || 'Student Name', 600, 385);
+          ctx.strokeStyle = '#ea580c'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(280, 412); ctx.lineTo(920, 412); ctx.stroke();
+          ctx.fillStyle = '#334155'; ctx.font = '700 30px sans-serif';
+          ctx.fillText(`For outstanding performance as: ${$('cert-title').value || 'Vedic Maths Speed Master'}`, 600, 480);
+          ctx.fillStyle = '#059669'; ctx.font = '800 34px sans-serif';
+          ctx.fillText(`Result: ${$('cert-score').value || '100% Accuracy'}`, 600, 540);
+          ctx.fillStyle = '#475569'; ctx.font = '700 22px sans-serif';
+          ctx.textAlign = 'left'; ctx.fillText(`Date: ${$('cert-date').value || new Date().toLocaleDateString()}`, 120, 710);
+          ctx.textAlign = 'right'; ctx.fillText('Guided by Vishwendra Sir', 1080, 710);
+          ctx.font = '600 18px sans-serif'; ctx.fillText('Vishwa Tech Group • 6350248088', 1080, 742);
+        }
+
+        // ---------- 14. INIT & EVENTS ----------
+        loadState(); applyTheme(); applyAudioBtn(); applyLang();
+        $('cert-date').value = new Date().toLocaleDateString();
+
+        // Keyboard Shortcuts: 1-8 Tabs, Spacebar flips flashcard
+        document.addEventListener('keydown', (e) => {
+          const tag = (e.target && e.target.tagName) || '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          if (e.key >= '1' && e.key <= '8') switchTab(TAB_ORDER[Number(e.key) - 1]);
+          if (e.code === 'Space' && activeTab === 'study') {
+            e.preventDefault();
+            $('fc-card').classList.toggle('flipped');
+          }
+        });
+
+        $('btn-theme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); });
+        $('btn-audio').addEventListener('click', () => { state.audio = !state.audio; saveState(); applyAudioBtn(); toast(state.audio ? 'Sound ON' : 'Sound Muted'); });
+        $('btn-lang').addEventListener('click', () => { state.lang = state.lang === 'en' ? 'hi' : 'en'; saveState(); applyLang(); renderSutras(); populatePosterSelect(); renderPoster(); updateFlashcard(); });
+
+        document.querySelectorAll('#main-nav .nav-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.go)));
+
+        $('daily-btn').addEventListener('click', checkDailyChallenge);
+        $('btn-export-csv').addEventListener('click', exportProgressCSV);
+        $('btn-backup-json').addEventListener('click', backupJSON);
+        $('input-restore-json').addEventListener('change', restoreJSON);
+        $('btn-reset-progress').addEventListener('click', resetProgress);
+
+        $('sutra-search').addEventListener('input', renderSutras);
+        $('sutra-filter').addEventListener('change', renderSutras);
+
+        document.querySelectorAll('#solver-pills .pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            if (u3Timer) { clearInterval(u3Timer); u3Timer = null; }
+            document.querySelectorAll('.solver-panel').forEach((p) => p.classList.remove('active'));
+            document.querySelectorAll('#solver-pills .pill').forEach((b) => b.classList.remove('active'));
+            $('solver-' + pill.dataset.solver).classList.add('active');
+            pill.classList.add('active');
+          });
+        });
+        $('btn-speak-solver').addEventListener('click', () => {
+          const active = document.querySelector('.solver-panel.active');
+          if (active) speak(active.innerText.replace(/\s+/g, ' ').slice(0, 420));
+        });
+
+        $('btn-ek').addEventListener('click', solveEkadhikena);
+        $('btn-nk').addEventListener('click', solveNikhilam);
+        $('btn-u2').addEventListener('click', solveUrdhva2);
+        $('btn-u3-step').addEventListener('click', () => { u3StepIdx = (u3StepIdx + 1) % 5; renderU3Step(); });
+        $('btn-u3-play').addEventListener('click', () => { if (u3Timer) clearInterval(u3Timer); u3Timer = setInterval(() => { u3StepIdx = (u3StepIdx + 1) % 5; renderU3Step(); }, 1800); });
+        $('btn-u3-pause').addEventListener('click', () => { if (u3Timer) { clearInterval(u3Timer); u3Timer = null; } });
+        $('btn-m11').addEventListener('click', solveMult11);
+        $('btn-m99').addEventListener('click', solveMult99);
+        $('btn-dp').addEventListener('click', solveDuplex);
+        $('btn-vin-to').addEventListener('click', solveVinTo);
+        $('btn-vin-from').addEventListener('click', solveVinFrom);
+        $('btn-bj').addEventListener('click', solveBeejank);
+        $('btn-cp').addEventListener('click', solveComplements);
+        $('btn-cr').addEventListener('click', solveCubeRoot);
+        $('btn-d9').addEventListener('click', solveDiv9);
+        $('btn-sr').addEventListener('click', solveSqrt);
+        $('btn-c2').addEventListener('click', solveCube2);
+        $('btn-cal').addEventListener('click', solveCalendar);
+
+        $('btn-start-quiz').addEventListener('click', startQuiz);
+        $('btn-end-quiz').addEventListener('click', finishQuiz);
+        $('btn-quiz-again').addEventListener('click', () => { $('quiz-results').style.display = 'none'; $('quiz-setup').style.display = 'block'; });
+        $('quiz-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = parseInt($('q-input').value, 10), ok = val === qCurrent.ans;
+          state.solved++;
+          if (ok) { state.correct++; state.streak++; if (state.streak > state.bestStreak) state.bestStreak = state.streak; qScore++; qStreak++; beep('ok'); }
+          else { state.streak = 0; qStreak = 0; beep('err'); }
+          saveState(); updateKPIs();
+          qLog.push({ q: qCurrent.prompt, u: val, a: qCurrent.ans, ok });
+          $('q-score').textContent = qScore; $('q-streak').textContent = qStreak;
+          nextQuizQ();
+        });
+
+        const showArcade = (which) => {
+          $('arcade-mm').style.display = which === 'mm' ? 'block' : 'none';
+          $('arcade-rf').style.display = which === 'rf' ? 'block' : 'none';
+          $('arcade-duel').style.display = which === 'duel' ? 'block' : 'none';
+          $('pill-mm').classList.toggle('active', which === 'mm');
+          $('pill-rf').classList.toggle('active', which === 'rf');
+          $('pill-duel').classList.toggle('active', which === 'duel');
+        };
+        $('pill-mm').addEventListener('click', () => showArcade('mm'));
+        $('pill-rf').addEventListener('click', () => showArcade('rf'));
+        $('pill-duel').addEventListener('click', () => showArcade('duel'));
+        $('btn-mm-start').addEventListener('click', startMemoryBlitz);
+        $('btn-rf-start').addEventListener('click', startRapidFire);
+        $('btn-duel-start').addEventListener('click', startDuel);
+        $('duel-left').addEventListener('click', () => pickDuel('L'));
+        $('duel-right').addEventListener('click', () => pickDuel('R'));
+
+        $('fc-card').addEventListener('click', () => $('fc-card').classList.toggle('flipped'));
+        $('btn-fc-prev').addEventListener('click', () => { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; updateFlashcard(); });
+        $('btn-fc-next').addEventListener('click', () => { fcIdx = (fcIdx + 1) % fcDeck.length; updateFlashcard(); });
+        $('btn-fc-shuffle').addEventListener('click', () => { fcDeck.sort(() => Math.random() - 0.5); fcIdx = 0; updateFlashcard(); toast('Deck shuffled!'); });
+        $('btn-fc-speak').addEventListener('click', () => {
+          const s = fcDeck[fcIdx];
+          speak(state.lang === 'hi' ? `सूत्र ${s.id}: ${s.hi}। अर्थ: ${s.meanHi}` : `Sutra ${s.id}: ${s.name}. Meaning: ${s.meanEn}`);
+        });
+
+        $('btn-ws-gen').addEventListener('click', generateWorksheet);
+        $('ws-show-key').addEventListener('change', () => { $('ws-ans-key').style.display = $('ws-show-key').checked ? 'block' : 'none'; });
+        $('btn-ws-print').addEventListener('click', () => window.print());
+        $('btn-ws-wa').addEventListener('click', () => {
+          const lines = lastWs.slice(0, 10).map((x, i) => `${i + 1}. ${x.q.replace('______', '?')}`).join('\n');
+          const msg = `*Vedic Maths Worksheet (${$('ws-diff').value.toUpperCase()})*\n${lines}\n\n— Science Centre Learning Hub • Guided by Vishwendra Sir • Vishwa Tech Group • 6350248088`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+
+        $('poster-sutra').addEventListener('change', renderPoster);
+        $('poster-theme').addEventListener('change', renderPoster);
+        $('poster-tip').addEventListener('input', renderPoster);
+        $('btn-poster-dl').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.download = `Vedic_Poster_Sutra_${$('poster-sutra').value}.png`;
+          a.href = $('poster-canvas').toDataURL('image/png');
+          a.click(); toast('HD Poster PNG downloaded!');
+        });
+        $('btn-poster-wa').addEventListener('click', () => {
+          const s = SUTRAS.find((x) => x.id === Number($('poster-sutra').value)) || SUTRAS[0];
+          const msg = `*Vedic Maths Sutra #${s.id}*\n${s.name} (${s.hi})\n${s.meanEn}\n${$('poster-tip').value}\n\n— Science Centre Learning Hub • Guided by Vishwendra Sir • Vishwa Tech Group • 6350248088`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+
+        document.querySelectorAll('#tab-leaderboard th[data-sort]').forEach((th) => {
+          th.addEventListener('click', () => {
+            const k = th.dataset.sort;
+            if (lbSortKey === k) lbSortDir *= -1; else { lbSortKey = k; lbSortDir = -1; }
+            renderLeaderboard();
+          });
+        });
+        $('btn-lb-csv').addEventListener('click', () => {
+          const rows = [['Rank', 'Student', 'Difficulty', 'Score', 'Total', 'Accuracy%', 'Date']];
+          state.leaderboard.forEach((r, i) => rows.push([i + 1, r.name, r.diff, r.score, r.total, r.acc, r.date]));
+          downloadBlob(rows.map((r) => r.join(',')).join('\n'), 'vedic_leaderboard.csv', 'text/csv');
+          toast('Leaderboard CSV exported!');
+        });
+        $('btn-lb-clear').addEventListener('click', () => {
+          if (!clearLbArmed) { clearLbArmed = true; toast('Click Clear again within 4s to confirm.'); setTimeout(() => { clearLbArmed = false; }, 4000); return; }
+          clearLbArmed = false; state.leaderboard = []; saveState(); renderLeaderboard(); toast('Leaderboard cleared.');
+        });
+        ['cert-name', 'cert-title', 'cert-score', 'cert-date'].forEach((id) => $(id).addEventListener('input', renderCertificate));
+        $('btn-cert-dl').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.download = `Vedic_Certificate_${($('cert-name').value || 'Student').replace(/\s+/g, '_')}.png`;
+          a.href = $('cert-canvas').toDataURL('image/png');
+          a.click(); toast('Certificate PNG downloaded!');
+        });
+        $('btn-cert-print').addEventListener('click', () => {
+          const url = $('cert-canvas').toDataURL('image/png');
+          const w = window.open('', '_blank');
+          if (w) { w.document.write(`<html><body style="margin:0;display:grid;place-items:center;"><img src="${url}" style="width:100%;max-width:1000px;" onload="window.print();"/></body></html>`); w.document.close(); }
+        });
+
+        // Initial Renders
+        updateKPIs(); loadDailyChallenge(); renderSutras();
+        solveEkadhikena(); solveNikhilam(); solveUrdhva2(); renderU3Step();
+        solveMult11(); solveMult99(); solveDuplex(); solveVinTo(); solveVinFrom();
+        solveBeejank(); solveComplements(); renderMatrix(); solveCubeRoot();
+        solveDiv9(); solveSqrt(); solveCube2(); solveCalendar();
+        updateFlashcard(); generateWorksheet(); populatePosterSelect();
+        renderPoster(); renderLeaderboard(); renderCertificate();
+        $('mm-best').textContent = state.mmBest ? state.mmBest + 's' : '--';
+        $('rf-best').textContent = state.rfBest || 0;
+      })();
+    });
+  </script>
+</body>
+</html>

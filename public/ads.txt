@@ -1,0 +1,4 @@
+# Replace pub-XXXXXXXXXXXXXXXX with your approved Google AdSense Publisher ID
+# Format: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# You can also download a ready-to-upload ads.txt inside the app: Ad Plan -> AdSense Setup -> Download ads.txt
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
